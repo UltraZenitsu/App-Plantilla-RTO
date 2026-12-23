@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<title>Planilla editable</title>
+<meta name="claude:search" content="Planilla de recuadros con títulos celestes y textos editables. Se completa cada casillero y se guarda como imagen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ================================================
+   ACÁ CAMBIÁS LOS TEXTOS
+   Escribí solo entre las comillas y guardá.
+   Si el texto lleva apóstrofo, ponelo así: \'
+  ================================================
+-->
+<script id="datos">
+const TITULOS = [
+  'TÍTULO',   // el grande de arriba
+  'TÍTULO',
+  'TÍTULO',
+  'TÍTULO',
+  'TÍTULO'
+];
+// [subtítulo en negrita, información]
+const SUBTITULOS = [
+  ['SUBTÍTULO 1', 'INFORMACIÓN'],   // arriba izquierda
+  ['SUBTÍTULO 2', 'INFORMACIÓN'],   // arriba derecha
+  ['SUBTÍTULO 3', 'INFORMACIÓN'],   // abajo izquierda
+  ['SUBTÍTULO 4', 'INFORMACIÓN'],   // abajo centro
+  ['SUBTÍTULO 5', 'INFORMACIÓN'],   // título 2, fila 1 izq.
+  ['SUBTÍTULO 6', 'INFORMACIÓN'],   // título 2, fila 1 der.
+  ['SUBTÍTULO 7', 'INFORMACIÓN'],   // título 2, fila 2 izq.
+  ['SUBTÍTULO 8', 'INFORMACIÓN'],   // título 2, fila 2 der.
+  ['SUBTÍTULO 9', 'INFORMACIÓN'],   // título 3, izq.
+  ['SUBTÍTULO 10', 'INFORMACIÓN'],   // título 3, der.
+  ['SUBTÍTULO 11', 'INFORMACIÓN'],   // título 4, izq.
+  ['SUBTÍTULO 12', 'INFORMACIÓN'],   // título 4, centro
+  ['SUBTÍTULO 13', 'INFORMACIÓN'],   // título 4, der.
+  ['SUBTÍTULO 14', 'INFORMACIÓN'],   // renglón ancho
+  ['SUBTÍTULO 15', 'INFORMACIÓN'],   // renglón izquierdo
+  ['SUBTÍTULO 16', 'INFORMACIÓN'],   // caja izquierda
+  ['SUBTÍTULO 18', 'INFORMACIÓN'],   // caja derecha
+];
+const CAJAS = [   // texto largo de las dos cajas de abajo
+  'SUBTÍTULO 17 INFORMACIÓN',
+  'SUBTÍTULO 19 INFORMACIÓN'
+];
+const PIE = 'SUBTÍTULO 20';
+const SELLO = 'APTO';              // marca de agua ('' = sin sello)
+const COLOR_TITULOS = '#00b1f3';   // franjas celestes
+const COLOR_LETRA   = '#ffffff';   // letra de los títulos
+const COLOR_TEXTO   = '#000000';   // subtítulos e información
+const TAMANO_SELLO = 100;
+const GIRO_SELLO = -30;
+</script>
+<style>
+:root{--bg:#eef3f6;--card:#fff;--tx:#14232d;--line:#b9c9d4;--az:#00aeef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a21;--card:#182630;--tx:#e8f1f6;--line:#365060;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a21;--card:#182630;--tx:#e8f1f6;--line:#365060;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px Arial,Helvetica,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 12px;z-index:2;border-bottom:1px solid var(--line)}
+canvas[hidden]{display:none}canvas{display:block;width:100%;max-width:900px;max-height:45vh;object-fit:contain;margin:auto}
+main{max-width:640px;margin:auto;padding:8px 12px 32px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:6px solid var(--az)}
+.f{background:var(--card);border-radius:12px;padding:10px 12px 12px;margin-bottom:10px;border:1px solid var(--line)}
+.f span{display:block;font-size:14px;opacity:.75}
+input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:6px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--az);outline-offset:1px}
+input.b{font-weight:700}
+button{font:700 16px Arial,Helvetica,sans-serif;padding:13px;border:2px solid var(--az);border-radius:10px;background:var(--az);color:#fff;width:100%;margin-top:10px;cursor:pointer}
+label{display:block;font-size:14px;margin-top:12px}.top button{margin:0 0 8px;padding:6px}input[type=range]{padding:0;border:0;accent-color:var(--az)}
+button.sec{background:transparent;color:var(--tx)}
+input[type=color]{height:44px;padding:4px}
+@media print{@page{size:landscape;margin:8mm}main,#min{display:none!important}.top{position:static;border:0;padding:0}canvas,canvas[hidden]{display:block!important;max-height:none;max-width:100%}body{background:#fff}}
+</style></head><body>
+<div class="top"><button id="min" class="sec" aria-expanded="true">Minimizar imagen</button><canvas id="c" width="1140" height="697" aria-label="Vista previa de la planilla"></canvas></div>
+<main><div id="form"></div>
+<h2>Listo para usar</h2>
+<button id="save" hidden>Guardar como imagen</button>
+<button id="share" hidden>Compartir imagen</button>
+<button id="print">Imprimir o guardar PDF</button>
+<button id="page">Descargar página con mis textos</button>
+<button id="empty" class="sec">Vaciar subtítulos e información</button>
+<button id="reset" class="sec">Volver a los textos de ejemplo</button>
+<p id="msg" role="status"></p></main>
+<script>
+const S='SUBTÍTULO',I='INFORMACIÓN';
+// título: [nombre,x,y,tamaño,negrita]
+const titles=[['Título principal',670,80,38,1],['Título 1',670,154,30],['Título 2',670,282,30],['Título 3',670,399,30],['Título 4',670,474,30]];
+// casillero: [nombre,x,baseline,anchoMax,tamaño,sección]
+const cells=[
+['Arriba izquierda',110,206,600,25,1],['Arriba derecha',818,206,416,25,1],['Abajo izquierda',110,240,400,23,1],['Abajo centro',520,240,710,23,1],
+['Fila 1 izquierda',112,330,312,22,2],['Fila 1 derecha',444,325,790,25,2],['Fila 2 izquierda',112,363,312,22,2],['Fila 2 derecha',439,361,795,25,2],
+['Izquierda',110,436,760,25,3],['Derecha',890,438,345,24,3],
+['Izquierda',110,510,378,24,4],['Centro',497,510,374,24,4],['Derecha',887,510,348,24,4],
+['Renglón ancho',728,561,506,26,5],['Renglón izquierdo',105,598,1130,23,5],
+['Caja izquierda',111,632,554,18,5],['Caja derecha',711,632,524,18,5]];
+const longs=[['Texto largo caja izquierda',119,658,545,70],['Texto largo caja derecha',680,658,554,36]];
+const num=i=>i<15?i+1:i===15?16:18;
+const def=()=>({t:[...TITULOS],c:SUBTITULOS.map(v=>[...v]),l:[...CAJAS],foot:PIE,w:SELLO,s:TAMANO_SELLO,r:GIRO_SELLO,az:COLOR_TITULOS,tx:COLOR_TEXTO});
+// rectángulo de cada recuadro: x,y,ancho,alto
+const bands=[[102,32,1138,68],[102,117,1138,53],[102,247,1138,49],[102,368,1138,38],[102,443,1138,38]];
+const box=[[102,170,558,42],[660,170,580,42],[102,212,378,34],[480,212,760,34],[102,296,327,39],[429,296,811,39],[102,335,327,33],[429,335,811,33],[102,406,775,37],[877,406,363,37],[102,481,378,36],[480,481,397,36],[877,481,363,36],[102,530,1138,40],[102,570,1138,40],[102,610,570,26],[672,610,568,26]];
+const longBox=[[102,636,570,92],[672,636,568,66]],footBox=[672,702,568,26];
+let sel=null;
+const firma=JSON.stringify(def());
+let d=def();
+try{const n=JSON.parse(localStorage.getItem('planilla3'));if(n&&n.base===firma)d=n}catch(e){}
+d.base=firma;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const F=(px,b)=>g.font=(b?'bold ':'')+px+'px Arial,Helvetica,sans-serif';
+const R=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+function fit(parts,size,max){let px=size,w;do{w=parts.reduce((a,p)=>{F(px,p[1]);return a+g.measureText(p[0]).width},0);if(w<=max)break;px-=.5}while(px>7);return[px,w]}
+function text(parts,x,y,size,max,center,col){const[px,w]=fit(parts,size,max);if(center)x-=w/2;g.fillStyle=col||d.tx;for(const p of parts){F(px,p[1]);g.fillText(p[0],x,y,max);x+=g.measureText(p[0]).width}}
+function wrap(str,x,y,w,h){let size=18,lines;do{F(size);lines=[];for(const par of str.split('\n')){let l='';for(let word of par.split(' ')){const t=l?l+' '+word:word;if(g.measureText(t).width<=w){l=t;continue}if(l)lines.push(l);while(g.measureText(word).width>w){let n=word.length;while(n>1&&g.measureText(word.slice(0,n)).width>w)n--;lines.push(word.slice(0,n));word=word.slice(n)}l=word}lines.push(l)}if(lines.length*size*1.15<=h+4)break;size--}while(size>8);g.fillStyle=d.tx;lines.forEach((l,i)=>g.fillText(l,x,y+i*size*1.15))}
+function draw(){
+document.documentElement.style.setProperty('--az',d.az);
+g.setTransform(1,0,0,1,0,0);R(0,0,1140,697,'#fff');g.translate(-102,-32);
+g.save();g.beginPath();g.rect(102,32,1138,696);g.clip();g.translate(670,380);g.rotate((d.r??-30)*Math.PI/180);g.scale(d.s/100,d.s/100);F(330,1);g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(70,125,180,.3)';g.fillText(d.w,0,0,960);g.restore();
+[[32,68],[117,52],[247,49],[368,38],[443,38],[517,13]].forEach(b=>R(102,b[0],1140,b[1],d.az));
+[212,246,335,570,610,636].forEach(y=>R(102,y,1140,2,y<400?'#38b6e8':'#9fb3c8'));
+[[429,296,72],[877,406,37],[877,481,36],[672,610,118]].forEach(v=>R(v[0],v[1],2,v[2],v[0]<900&&v[1]<600?'#38b6e8':'#9fb3c8'));
+g.strokeStyle='#9fb3c8';g.lineWidth=2;g.strokeRect(103,33,1138,695);
+
+titles.forEach((t,i)=>text([[d.t[i],t[4]]],t[1],t[2],t[3],1120,1,COLOR_LETRA));
+cells.forEach((c,i)=>{const[a,b]=d.c[i];text([[a+(a&&b?' ':''),1],[b,0]],c[1],c[2],c[4],box[i][0]+box[i][2]-c[1]-6)});
+longs.forEach((l,i)=>wrap(d.l[i],l[1],l[2],l[3],l[4]));
+text([[d.foot,0]],960,719,18,550,1);
+if(sel){g.strokeStyle='#e8590c';g.lineWidth=5;g.strokeRect(sel[0]+2,sel[1]+2,sel[2]-4,sel[3]-4)}
+}
+const form=document.getElementById('form');
+function changed(){draw();try{localStorage.setItem('planilla3',JSON.stringify(d))}catch(e){}}
+function el(tag,parent,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;parent.appendChild(e);return e}
+function field(label,values){const box=el('div',form);box.className='f';el('span',box,label);
+return values.map(([val,set,area,cls,aria])=>{const i=el(area?'textarea':'input',box);i.value=val;if(area)i.rows=3;if(cls)i.className=cls;i.setAttribute('aria-label',label+' '+aria);i.oninput=()=>{set(i.value);changed()};if(!area)i.onfocus=()=>i.select();return i})}
+let targets;
+function link(rect,inputs){targets.push([rect,inputs[0]]);inputs.forEach(i=>{i.addEventListener('focus',()=>{sel=rect;draw()});i.addEventListener('blur',()=>{sel=null;draw()})})}
+const cellField=i=>link(box[i],field('Subtítulo '+num(i),[[d.c[i][0],v=>d.c[i][0]=v,0,'b','nombre'],[d.c[i][1],v=>d.c[i][1]=v,0,'','información']]));
+const longField=i=>link(longBox[i],field('Subtítulo '+(i?19:17)+' (caja grande)',[[d.l[i],v=>d.l[i]=v,1,'','texto']]));
+function build(){form.textContent='';targets=[];
+for(let n=0;n<5;n++){el('h2',form,'Título '+(n+1));link(bands[n],field('Texto del título '+(n+1),[[d.t[n],v=>d.t[n]=v,0,'b','']]));cells.forEach((c,i)=>{if(c[5]===n)cellField(i)})}
+el('h2',form,'Parte de abajo');
+cellField(13);cellField(14);cellField(15);longField(0);cellField(16);longField(1);
+link(footBox,field('Subtítulo 20 (pie)',[[d.foot,v=>d.foot=v,0,'','texto']]));
+el('h2',form,'Colores');
+[['Franjas','az'],['Subtítulos e información','tx']].forEach(([n,k])=>{const l=el('label',form,n),c=el('input',l);c.type='color';c.value=d[k];c.oninput=()=>{d[k]=c.value;changed()}});
+el('h2',form,'Sello de fondo');
+field('Texto del sello (vacío para quitarlo)',[[d.w,v=>d.w=v,0,'b','']]);
+const lab=el('label',form),out=el('span',lab,'Tamaño del sello: '+d.s+' %'),rg=el('input',lab);rg.type='range';rg.min=30;rg.max=160;rg.value=d.s;
+rg.oninput=()=>{d.s=+rg.value;out.textContent='Tamaño del sello: '+d.s+' %';changed()};
+const lr=el('label',form),or=el('span',lr,'Giro del sello: '+(d.r??-30)+'°'),gr=el('input',lr);gr.type='range';gr.min=-180;gr.max=180;gr.value=d.r??-30;
+gr.oninput=()=>{d.r=+gr.value;or.textContent='Giro del sello: '+d.r+'°';changed()};draw()}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),k=Math.min(r.width/1140,r.height/697),x=(e.clientX-r.left-(r.width-1140*k)/2)/k+102,y=(e.clientY-r.top-(r.height-697*k)/2)/k+32;
+const t=targets.find(([q])=>x>=q[0]&&x<q[0]+q[2]&&y>=q[1]&&y<q[1]+q[3]);if(t){t[1].focus({preventScroll:true});t[1].scrollIntoView({block:'center'})}};
+const mn=document.getElementById('min');mn.onclick=()=>{cv.hidden=!cv.hidden;mn.textContent=cv.hidden?'Abrir imagen':'Minimizar imagen';mn.setAttribute('aria-expanded',!cv.hidden)};
+const msg=document.getElementById('msg'),reset=document.getElementById('reset');let armed;
+reset.onclick=()=>{if(!armed){armed=1;reset.textContent='Tocá otra vez para borrar tus textos';setTimeout(()=>{armed=0;reset.textContent='Volver a los textos de ejemplo'},3000);return}armed=0;reset.textContent='Volver a los textos de ejemplo';d=def();build();changed()};
+build();
+(async()=>{let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}
+const b=document.getElementById('save');b.hidden=false;
+b.onclick=()=>(sel=null,draw(),cv).toBlob(async blob=>{try{
+if(dl)await dl.save({filename:'planilla.png',data:blob});
+else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='planilla.png';l.click()}
+msg.textContent='Imagen guardada.'}catch(e){msg.textContent='No se guardó la imagen. Probá de nuevo.'}})})();
+const snap=()=>{sel=null;draw()};
+document.getElementById('print').onclick=()=>{snap();window.print()};
+const sh=document.getElementById('share');
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=()=>{snap();cv.toBlob(async b=>{try{await navigator.share({files:[new File([b],'planilla.png',{type:'image/png'})]})}catch(e){}})}}
+let vaciar;const em=document.getElementById('empty');
+em.onclick=()=>{if(!vaciar){vaciar=1;em.textContent='Tocá otra vez para vaciar';setTimeout(()=>{vaciar=0;em.textContent='Vaciar subtítulos e información'},3000);return}vaciar=0;em.textContent='Vaciar subtítulos e información';d.c=d.c.map(()=>['','']);d.l=['',''];d.foot='';build();changed()};
+// arma un index.html nuevo con lo que escribiste
+function pagina(){const q=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+const code='\n'+[['TITULOS',d.t],['SUBTITULOS',d.c],['CAJAS',d.l],['PIE',d.foot],['SELLO',d.w],['COLOR_TITULOS',d.az],['COLOR_LETRA',COLOR_LETRA],['COLOR_TEXTO',d.tx],['TAMANO_SELLO',d.s],['GIRO_SELLO',d.r]].map(([n,v])=>'const '+n+' = '+(Array.isArray(v)?'[\n'+v.map(x=>'  '+q(x)).join(',\n')+'\n]':q(v))+';').join('\n')+'\n';
+const c=document.documentElement.cloneNode(true);c.removeAttribute('style');
+c.querySelector('#datos').textContent=code;c.querySelector('#form').textContent='';c.querySelector('#msg').textContent='';
+['#save','#share'].forEach(i=>c.querySelector(i).hidden=true);c.querySelector('#c').hidden=false;
+const m=c.querySelector('#min');m.textContent='Minimizar imagen';m.setAttribute('aria-expanded','true');
+return '<!doctype html>\n'+c.outerHTML}
+document.getElementById('page').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([pagina()],{type:'text/html'}));l.download='index.html';l.click();msg.textContent='Se descargó index.html con tus textos.'};
+</script></body></html>
