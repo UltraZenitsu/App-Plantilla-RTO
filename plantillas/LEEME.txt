@@ -1,0 +1,4 @@
+LOGO: archivo logo.png al lado de index.html (PNG con fondo transparente, unos 600 px).
+
+PLANTILLAS (.png o .jpg, en minuscula): frente-01 dorso-01, -02, -03.
+Medida recomendada: 2126 x 1299 px (90 x 55 mm).
