@@ -123,7 +123,7 @@ function wrap(str,x,y,w,h){let size=18,lines;do{F(size);lines=[];for(const par o
 function draw(){
 document.documentElement.style.setProperty('--az',d.az);
 g.setTransform(1,0,0,1,0,0);R(0,0,1140,697,'#fff');g.translate(-102,-32);
-g.save();g.beginPath();g.rect(102,32,1138,696);g.clip();g.translate(670,380);g.rotate((d.r??-30)*Math.PI/180);g.scale(d.s/100,d.s/100);F(330,1);g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(70,125,180,.3)';g.fillText(d.w,0,0,960);g.restore();
+g.save();g.beginPath();g.rect(102,32,1138,696);g.clip();g.translate(670,380);g.rotate((d.r??-30)*Math.PI/180);g.scale(d.s/100,d.s/100);F(330,1);g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(70,125,180,.4)';g.fillText(d.w,0,0,960);g.restore();
 [[32,68],[117,52],[247,49],[368,38],[443,38],[517,13]].forEach(b=>R(102,b[0],1140,b[1],d.az));
 [212,246,335,570,610,636].forEach(y=>R(102,y,1140,2,y<400?'#38b6e8':'#9fb3c8'));
 [[429,296,72],[877,406,37],[877,481,36],[672,610,118]].forEach(v=>R(v[0],v[1],2,v[2],v[0]<900&&v[1]<600?'#38b6e8':'#9fb3c8'));
