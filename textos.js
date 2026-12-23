@@ -68,11 +68,11 @@ const TEXTOS_DORSO = {
   selloLocal: 'TECNITRANS SANJUAN SRL',
   marcaDeAgua: 'RTO',
 
-  // ----- Abajo -----
+    // ----- Abajo -----
   letrasCirculo: 'CNRT',
-  textoIzquierdo: 'SEGURIDAD VIAL',
-  logo: 'LOGO',   // si no hay logo.png
-  textoDerecho: 'Ministerio de Transporte Argentina',
+  textoIzquierdo: '',
+  logo: '',   // si no hay logo.png
+  textoDerecho: '',
 
   // ----- Código QR -----
   linkQR: '',
