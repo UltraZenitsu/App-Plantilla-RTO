@@ -4,54 +4,19 @@
 <title>Planilla editable</title>
 <meta name="claude:search" content="Planilla de recuadros con títulos celestes y textos editables. Se completa cada casillero y se guarda como imagen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!--
-  ================================================
-   ACÁ CAMBIÁS LOS TEXTOS
-   Escribí solo entre las comillas y guardá.
-   Si el texto lleva apóstrofo, ponelo así: \'
-  ================================================
--->
+<!-- Los textos se editan en textos.js -->
+<script src="textos.js"></script>
 <script id="datos">
 
 
-const TITULOS = [
-  'TÍTULO',
-  'TÍTULO',
-  'TÍTULO',
-  'TÍTULO',
-  'TÍTULO'
-];
-
-// [subtítulo en negrita, información]
-const SUBTITULOS = [
-  ['SUBTÍTULO 1', 'INFORMACIÓN'],
-  ['SUBTÍTULO 2', 'INFORMACIÓN'],
-  ['SUBTÍTULO 3', 'INFORMACIÓN'],
-  ['SUBTÍTULO 4', 'INFORMACIÓN'],
-  ['SUBTÍTULO 5', 'INFORMACIÓN'],
-  ['SUBTÍTULO 6', 'INFORMACIÓN'],
-  ['SUBTÍTULO 7', 'INFORMACIÓN'],
-  ['SUBTÍTULO 8', 'INFORMACIÓN'],
-  ['SUBTÍTULO 9', 'INFORMACIÓN'],
-  ['SUBTÍTULO 11', 'INFORMACIÓN'],
-  ['SUBTÍTULO 12', 'INFORMACIÓN'],
-  ['SUBTÍTULO 13', 'INFORMACIÓN'],
-  ['SUBTÍTULO 14', 'INFORMACIÓN'],
-  ['SUBTÍTULO 15', 'INFORMACIÓN'],
-  ['SUBTÍTULO 16', 'INFORMACIÓN'],
-  ['SUBTÍTULO 17', 'INFORMACIÓN'],
-  ['SUBTÍTULO 19', 'INFORMACIÓN'],
-];
-
-const CAJAS = [
-  'SUBTÍTULO 18 INFORMACIÓN',
-  'SUBTÍTULO 20 INFORMACIÓN'
-];
-
-const PIE = 'SUBTÍTULO 21';
-
-const CENTRO = ['SUBTÍTULO 10', ''];   // casillero del medio
-const SELLO = 'APTO';              // marca de agua ('' = sin sello)
+if(typeof TEXTOS_FRENTE==='undefined'||typeof TEXTOS_DORSO==='undefined')alert('Falta textos.js o tiene un error: revisá comillas y comas.');
+const TF = TEXTOS_FRENTE, TD = TEXTOS_DORSO;
+const TITULOS = [TF.tituloPrincipal, TF.titulo1, TF.titulo2, TF.titulo3, TF.titulo4];
+const SUBTITULOS = [1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,19].map(n=>TF['sub'+n]);
+const CENTRO = TF.sub10;
+const CAJAS = [TF.sub18[0], TF.sub20[0]];
+const PIE = TF.sub21[0];
+const SELLO = TF.selloFondo;
 const COLOR_TITULOS = '#00b1f3';   // franjas celestes
 const COLOR_LETRA   = '#ffffff';   // letra de los títulos
 const COLOR_TEXTO   = '#000000';   // subtítulos e información
@@ -62,7 +27,7 @@ const AJUSTE = [0, 0];             // corrimiento del texto
 const ENCIMA = true;               // sello sobre la foto
 const FONDO = '';
 // sello de tinta del frente (x e y en %)
-const SELLO_TINTA = {on:true, a:'TEXTO PRINCIPAL', b:'TEXTO SECUNDARIO', c:'TEXTO TERCERO', x:72, y:84, s:65, r:-6, tex:true, col:'#17153a'};
+const SELLO_TINTA = {on:true, a:TF.tinta1, b:TF.tinta2, c:TF.tinta3, x:72, y:84, s:65, r:-6, tex:true, col:'#17153a'};
 let tintaCapa, tintaRuido;
 function selloTinta(g,cv,k){if(!k.on)return;
 if(!tintaCapa){tintaCapa=document.createElement('canvas');tintaRuido=document.createElement('canvas');tintaRuido.width=tintaRuido.height=256;const n=tintaRuido.getContext('2d');let q=11;const al=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<1500;i++){n.fillStyle='rgba(0,0,0,'+(.3+al()*.7)+')';n.beginPath();n.arc(al()*256,al()*256,al()<.03?2+al()*2:.4+al(),0,7);n.fill()}}
@@ -79,9 +44,9 @@ function elegirFondo(p,o,cambio){const l=document.createElement('label');l.textC
 const l2=document.createElement('label');l2.textContent='O subí una imagen';const u=document.createElement('input');u.type='file';u.accept='image/*';u.onchange=()=>{const f=u.files[0];if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,2200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);o.bg=c.toDataURL('image/jpeg',.92);cambio()};i.src=URL.createObjectURL(f)};l2.append(u);p.append(l2)}
 function opciones(padre,lista,P,paso,cambio){const s=document.createElement('details');s.innerHTML='<summary>Opciones de texto (mover y agrandar)</summary>';padre.append(s);const sel=document.createElement('select');lista.forEach(([v,t])=>sel.add(new Option(t,v)));sel.setAttribute('aria-label','Texto a mover');s.append(sel);const gr=document.createElement('div');gr.className='flechas';s.append(gr);
 [['← Izquierda',-1,0,0],['Derecha →',1,0,0],['↑ Arriba',0,-1,0],['↓ Abajo',0,1,0],['− Más chico',0,0,-5],['+ Más grande',0,0,5],['Volver a su lugar']].forEach(([t,x,y,z])=>{const b=document.createElement('button');b.className='sec';b.textContent=t;gr.append(b);b.onclick=()=>{const k=sel.value,v=P()[k]||[0,0,100];if(x===undefined)delete P()[k];else P()[k]=[v[0]+x*paso,v[1]+y*paso,Math.max(30,Math.min(250,v[2]+z))];cambio()}})}
-// DORSO: textos fijos (se cambian solo acá)
-const DORSO_FIJO = {titulo:'TÍTULO', subtitulo:'SUBTÍTULO', texto1:'TEXTO 1', texto2:'TEXTO 2', texto3:'TEXTO 3', texto4:'TEXTO 3', logo:'LOGO'};
-const DORSO = {};
+// DORSO
+const DORSO_FIJO = {titulo:TD.titulo, subtitulo:TD.subtitulo, texto1:TD.texto1, texto2:TD.texto2, texto3:TD.textoIzquierdo, texto4:TD.textoDerecho, logo:TD.logo};
+const DORSO = {num:TD.letrasCirculo, lat:TD.textoVertical, st:TD.selloTitulo, sf:TD.selloFecha, sl:TD.selloLocal, w:TD.marcaDeAgua, url:TD.linkQR};
 </script>
 <style>
 :root{--bg:#eef3f6;--card:#fff;--tx:#14232d;--line:#b9c9d4;--az:#00aeef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -132,7 +97,7 @@ body[data-lado=f] #do,body[data-lado=d] #fr{display:none}#do{border:0;margin:0}
 <button id="save" hidden>Guardar frente como imagen</button>
 <button id="share" hidden>Compartir frente</button>
 <button id="print">Imprimir frente y dorso</button>
-<button id="page">Descargar página con mis textos</button>
+<button id="page">Descargar textos.js con lo que escribí</button>
 <button id="empty" class="sec">Vaciar subtítulos e información</button>
 <button id="reset" class="sec">Volver a los textos de ejemplo</button>
 <p id="msg" role="status"></p></main></section>
@@ -160,8 +125,12 @@ const box=[[102,170,558,42],[660,170,580,42],[102,212,378,34],[480,212,760,34],[
 const longBox=[[102,636,570,92],[672,636,568,66]],footBox=[672,702,568,26];
 let sel=null;
 const firma=JSON.stringify({...def(),bg:FONDO.length});
+// g=guardado, a=archivo anterior, n=archivo nuevo
+function mezcla(g,a,n){if(n&&typeof n==='object'){const r=Array.isArray(n)?[]:{};for(const k in{...n,...g})r[k]=mezcla(g?.[k],a?.[k],n[k]);return r}
+if(a!==undefined&&n!==undefined&&a!==n)return n;return g!==undefined?g:n}
+const viejo=t=>{try{return JSON.parse(t)}catch(e){}};
 let d=def();
-try{const n=JSON.parse(localStorage.getItem('planilla3'));if(n)d={...def(),...n}}catch(e){}
+try{const n=JSON.parse(localStorage.getItem('planilla3'));if(n){const a=viejo(n.base);if(a)a.bg=undefined;delete n.base;d=mezcla(n,a,def())}}catch(e){}
 d.base=firma;d.t=[...TITULOS];
 let img=null;
 function fondo(){const listo=i=>{img=i;draw()};if(d.bg){const i=new Image();i.onload=()=>listo(i);i.src=d.bg}else{img=null;draw();if(d.pl)plantilla('frente',d.pl,listo)}}
@@ -258,15 +227,29 @@ const sh=document.getElementById('share');
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=()=>{snap();cv.toBlob(async b=>{try{await navigator.share({files:[new File([await conDpi(b)],'planilla.png',{type:'image/png'})]})}catch(e){}})}}
 let vaciar;const em=document.getElementById('empty');
 em.onclick=()=>{if(!vaciar){vaciar=1;em.textContent='Tocá otra vez para vaciar';setTimeout(()=>{vaciar=0;em.textContent='Vaciar subtítulos e información'},3000);return}vaciar=0;em.textContent='Vaciar subtítulos e información';d.c=d.c.map(()=>['','']);d.l=['',''];d.m=['',''];d.foot='';build();changed()};
-// arma un index.html nuevo con lo que escribiste
-function pagina(){const q=v=>JSON.stringify(v).replace(/</g,'\\u003c');
-const code='\n'+[['TITULOS',d.t],['SUBTITULOS',d.c],['CAJAS',d.l],['PIE',d.foot],['SELLO',d.w],['COLOR_TITULOS',d.az],['COLOR_LETRA',COLOR_LETRA],['COLOR_TEXTO',d.tx],['TAMANO_SELLO',d.s],['GIRO_SELLO',d.r],['MEDIDAS',[d.mw,d.mh]],['AJUSTE',[d.ox,d.oy]],['ENCIMA',d.on],['FONDO',d.bg],['SELLO_TINTA',d.sk],['CENTRO',d.m],['DORSO_FIJO',DORSO_FIJO],['DORSO',window.dorsoDatos()]].map(([n,v])=>'const '+n+' = '+(Array.isArray(v)?'[\n'+v.map(x=>'  '+q(x)).join(',\n')+'\n]':q(v))+';').join('\n')+'\n';
-const c=document.documentElement.cloneNode(true);c.querySelector('#pp')?.remove();c.querySelector('#extras')?.remove();c.removeAttribute('style');
-c.querySelector('#datos').textContent=code;c.querySelector('#form').textContent='';c.querySelector('#msg').textContent='';c.querySelector('#form2').textContent='';c.querySelector('#msg2').textContent='';c.querySelector('#share2').hidden=true;
-['#save','#share'].forEach(i=>c.querySelector(i).hidden=true);c.querySelector('#c').hidden=false;
-const m=c.querySelector('#min');m.textContent='Minimizar imagen';m.setAttribute('aria-expanded','true');
-return '<!doctype html>\n'+c.outerHTML}
-document.getElementById('page').onclick=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([pagina()],{type:'text/html'}));l.download='index.html';l.click();msg.textContent='Se descargó index.html con tus textos.'};
+function armarTextos(F,D){const q=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n')+"'";
+const l=(O,k,c)=>'  '+k+': '+(Array.isArray(O[k])?'['+O[k].map(q).join(', ')+']':q(O[k]))+','+(c?'   // '+c:'')+'\n';
+const h=t=>'\n  // ----- '+t+' -----\n';
+return "// ACÁ CAMBIÁS LOS TEXTOS. Escribí solo entre las comillas.\n// No borres comillas ni comas. Un apóstrofo se escribe así: \\'\n// En los subtítulos: ['lo que va en negrita', 'la información']\n\n"
++"// ==================== FRENTE ====================\nconst TEXTOS_FRENTE = {\n"
++h('Título principal')+l(F,'tituloPrincipal')
++h('Sección del título 1')+l(F,'titulo1')+l(F,'sub1','arriba izquierda')+l(F,'sub2','arriba derecha')+l(F,'sub3','abajo izquierda')+l(F,'sub4','abajo centro')
++h('Sección del título 2')+l(F,'titulo2')+[5,6,7,8].map(n=>l(F,'sub'+n)).join('')
++h('Sección del título 3')+l(F,'titulo3')+l(F,'sub9','izquierda')+l(F,'sub10','centro')+l(F,'sub11','derecha')
++h('Sección del título 4')+l(F,'titulo4')+l(F,'sub12','izquierda')+l(F,'sub13','centro')+l(F,'sub14','derecha')
++h('Parte de abajo')+l(F,'sub15')+l(F,'sub16')+l(F,'sub17')+l(F,'sub18','caja grande izquierda')+l(F,'sub19')+l(F,'sub20','caja grande derecha')+l(F,'sub21','pie')
++h('Sellos')+l(F,'selloFondo','el grande de fondo')+l(F,'tinta1','sello de tinta')+l(F,'tinta2')+l(F,'tinta3')
++"};\n\n// ==================== DORSO ====================\nconst TEXTOS_DORSO = {\n"
++h('Arriba')+l(D,'titulo')+l(D,'subtitulo')+l(D,'texto1','la fila chiquita que se repite')+l(D,'texto2')
++h('Izquierda')+l(D,'textoVertical')
++h('Sello')+l(D,'selloTitulo')+l(D,'selloFecha')+l(D,'selloLocal')+l(D,'marcaDeAgua')
++h('Abajo')+l(D,'letrasCirculo')+l(D,'textoIzquierdo')+l(D,'logo','si no hay logo.png')+l(D,'textoDerecho')
++h('Código QR')+l(D,'linkQR')
++"};\n"}
+document.getElementById('page').onclick=()=>{const D=window.dorsoDatos(),F={tituloPrincipal:d.t[0]};[1,2,3,4].forEach(i=>F['titulo'+i]=d.t[i]);
+[1,2,3,4,5,6,7,8,9,11,12,13,14,15,16,17,19].forEach((n,i)=>F['sub'+n]=d.c[i]);Object.assign(F,{sub10:d.m,sub18:[d.l[0]],sub20:[d.l[1]],sub21:[d.foot],selloFondo:d.w,tinta1:d.sk.a,tinta2:d.sk.b,tinta3:d.sk.c});
+const G={...DORSO_FIJO,textoIzquierdo:DORSO_FIJO.texto3,textoDerecho:DORSO_FIJO.texto4,textoVertical:D.lat,letrasCirculo:D.num,selloTitulo:D.st,selloFecha:D.sf,selloLocal:D.sl,marcaDeAgua:D.w,linkQR:D.url};
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([armarTextos(F,G)],{type:'text/javascript'}));a.download='textos.js';a.click();msg.textContent='Se descargó textos.js.'};
 </script>
 <script>//---------------------------------------------------------------------
 //
@@ -2571,7 +2554,7 @@ var qrcode = function() {
 qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
 const base=()=>JSON.parse(JSON.stringify({num:'ABC',lat:'CÓDIGO QR',st:'TÍTULO DEL SELLO',sf:'FECHA DEL SELLO',sl:'LOCAL DEL SELLO',url:'',w:'XYZ',s:100,r:0,ss:100,sr:0,tex:true,logo:'',pl:1,bg:'',p:{},...DORSO}));
 const firma=JSON.stringify(base());let e=base();
-try{const n=JSON.parse(localStorage.getItem('dorso1'));if(n)e={...base(),...n}}catch(x){}
+try{const n=JSON.parse(localStorage.getItem('dorso1'));if(n){const a=viejo(n.base);delete n.base;e=mezcla(n,a,base())}}catch(x){}
 e.base=firma;window.dorsoDatos=()=>{const{base,...v}=e;return v};
 const cv=document.getElementById('c2'),main=cv.getContext('2d'),az='#06b4ef';
 let g=main,logoImg=null,fondoImg=null;
