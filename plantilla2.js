@@ -1,70 +1,70 @@
 // VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
 const V2_TEXTOS = {
   // ----- Títulos -----
-  t1: ['REVISIÓN TÉCNICA OBLIGATORIA', 'título 1'],   // arriba de todo
-  t2: ['CERTIFICADO N° 001234', 'título 2'],   // segunda franja, izquierda
-  t3: ['TALLER NORTE S.A.', 'título 3'],   // segunda franja, medio
-  t4: ['SAN JUAN', 'título 4'],   // segunda franja, derecha
-  t5: ['DATOS DEL VEHÍCULO', 'título 5'],   // tercera franja
-  t6: ['DATOS DEL MOTOR', 'título 6'],   // cuarta franja
-  t7: ['DATOS DEL CHASIS', 'título 7'],   // quinta franja
+  t1: ['VEHÍCULOS DE JURISDICCIÓN LOCAL', 'título 1'],   // arriba de todo
+  t2: ['CESV', 'título 2'],   // segunda franja, izquierda
+  t3: ['AGENCIA DE SEGURIDAD VIAL', 'título 3'],   // segunda franja, medio
+  t4: ['MINISTERIO DE TRANSPORTE', 'título 4'],   // segunda franja, derecha
+  t5: ['VEHÍCULO', 'título 5'],   // tercera franja
+  t6: ['MOTOR', 'título 6'],   // cuarta franja
+  t7: ['CARROCERÍA', 'título 7'],   // quinta franja
   // ----- Sección A, renglón 1 -----
-  x1: ['NOMBRE:', 'texto 1'],
-  x2: ['JUAN PÉREZ', 'texto 2'],
-  x3: ['35.123.456', 'texto 3'],
+  x1: ['NOMBRE', 'texto 1'],
+  x2: ['GONZALEZ AGUERO AXEL ANDRES', 'texto 2'],
+  x3: ['DNI 39.956.775', 'texto 3'],
   x4: ['TITULAR', 'texto 4'],
   // ----- Sección A, renglón 2 -----
-  x5: ['LOCALIDAD:', 'texto 5'],
-  x6: ['CHIMBAS', 'texto 6'],
+  x5: ['LOCALIDAD', 'texto 5'],
+  x6: ['RAWSON', 'texto 6'],
   x7: ['SAN JUAN', 'texto 7'],
   // ----- Título 5, izquierda arriba -----
-  x8: ['DOMINIO:', 'texto 8'],
-  x9: ['AB 123 CD', 'texto 9'],
+  x8: ['DOMINIO', 'texto 8'],
+  x9: ['AC831PK', 'texto 9'],
   // ----- Título 5, derecha arriba -----
-  x10: ['MARCA:', 'texto 10'],
-  x11: ['VOLKSWAGEN', 'texto 11'],
+  x10: ['MARCA', 'texto 10'],
+  x11: ['CHEVROLET', 'texto 11'],
   // ----- Título 5, izquierda abajo -----
-  x12: ['AÑO:', 'texto 12'],
-  x13: ['2022', 'texto 13'],
+  x12: ['AÑO', 'texto 12'],
+  x13: ['2018', 'texto 13'],
   // ----- Título 5, derecha abajo -----
-  x14: ['MODELO:', 'texto 14'],
-  x15: ['GOL TREND', 'texto 15'],
+  x14: ['MODELO', 'texto 14'],
+  x15: ['PRISMA JOY 4P 1.4 N LSM', 'texto 15'],
   // ----- Título 6, izquierda y medio -----
-  x16: ['MARCA:', 'texto 16'],
-  x17: ['VOLKSWAGEN', 'texto 17'],
-  x18: ['N° MOTOR:', 'texto 18'],
-  x19: ['CFZ 123456', 'texto 19'],
+  x16: ['MARCA', 'texto 16'],
+  x17: ['CHEVROLET', 'texto 17'],
+  x18: ['N°', 'texto 18'],
+  x19: ['GFK122698', 'texto 19'],
   // ----- Título 6, derecha -----
-  x20: ['COMBUSTIBLE:', 'texto 20'],
-  x21: ['NAFTA', 'texto 21'],
+  x20: ['COMB.', 'texto 20'],
+  x21: ['NAFTA - GAS', 'texto 21'],
   // ----- Título 7, izquierda y medio -----
-  x22: ['MARCA:', 'texto 22'],
-  x23: ['VOLKSWAGEN', 'texto 23'],
-  x24: ['N° CHASIS:', 'texto 24'],
-  x25: ['9BWAB45U1NP012345', 'texto 25'],
+  x22: ['MARCA', 'texto 22'],
+  x23: ['CHEVROLET', 'texto 23'],
+  x24: ['N°', 'texto 24'],
+  x25: ['9BGKL69T0JG388532', 'texto 25'],
   // ----- Título 7, derecha -----
-  x26: ['TIPO VEHÍCULO:', 'texto 26'],
-  x27: ['SEDÁN 5 PTAS', 'texto 27'],
+  x26: ['TIPO', 'texto 26'],
+  x27: ['SEDAN 4 PTAS', 'texto 27'],
   // ----- Abajo, renglón 1 -----
-  x28: ['TRT:', 'texto 28'],
-  x29: ['0001-00456789', 'texto 29'],
-  x30: ['REGISTRO:', 'texto 30'],
-  x31: ['RT-9876', 'texto 31'],
+  x28: ['TRT', 'texto 28'],
+  x29: ['TECNITRANS SAN JUAN SRL', 'texto 29'],
+  x30: ['NUMERO DE REGISTRO', 'texto 30'],
+  x31: ['80', 'texto 31'],
   // ----- Abajo, renglón 2 -----
-  x32: ['RESULTADO:', 'texto 32'],
+  x32: ['RESULTADO DE LA INSPECCIÓN', 'texto 32'],
   x33: ['APTO', 'texto 33'],
   // ----- Caja izquierda, renglón -----
-  x34: ['EMISIÓN:', 'texto 34'],
-  x35: ['24/12/2026', 'texto 35'],
+  x34: ['FECHA DE EMISIÓN', 'texto 34'],
+  x35: ['18/12/2026', 'texto 35'],
   // ----- Caja derecha, renglón -----
-  x36: ['VENCE:', 'texto 36'],
-  x37: ['24/12/2027', 'texto 37'],
+  x36: ['VENCE', 'texto 36'],
+  x37: ['18/12/2027', 'texto 37'],
   // ----- Caja grande izquierda -----
-  x38: ['OBSERVACIONES:', 'texto 38'],
-  x39: ['SIN OBSERVACIONES', 'texto 39'],
-  x40: ['CONTROL COMPLETO OK', 'texto 40'],
+  x38: ['CLASIFICACIÓN', 'texto 38'],
+  x39: ['M1- HASTA 8 PLAZAS MAS CONDUCTOR Y', 'texto 39'],
+  x40: ['C-PARTICULAR', 'texto 40'],
   // ----- Pie, abajo a la derecha -----
-  x41: ['DOCUMENTO INFORMATIVO', 'texto 41'],
+  x41: ['FIRMA Y SELLO DIRECTOR TECNICO', 'texto 41'],
 };
 
 // ===== de acá para abajo es el dibujo, no hace falta tocarlo =====
