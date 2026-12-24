@@ -1,75 +1,72 @@
-//// =========================================================================
-// PLANTILLA 2.0
-// Formato: ['texto que ya viene escrito', 'ejemplo en gris']
-// =========================================================================
-
-const PLANTILLA_2 = {
-  // Títulos de franjas
-  t1: ['REVISIÓN TÉCNICA VEHICULAR', 'título 1'],
-  t2: ['DATOS DEL TITULAR', 'título 2'],
-  t3: ['DNI / DOCUMENTO', 'título 3'],
-  t4: ['TIPO', 'título 4'],
-  t5: ['DATOS DEL VEHÍCULO', 'título 5'],
-  t6: ['MOTOR', 'título 6'],
-  t7: ['CHASIS', 'título 7'],
-
-  // Sección A (renglón 1 y 2)
-  x1: ['NOMBRE', 'texto 1'],
-  x2: ['INFORMACIÓN', 'Ej: Juan Pérez'],
-  x3: ['INFORMACIÓN', 'Ej: 12.345.678'],
-  x4: ['INFORMACIÓN', 'Ej: Titular'],
-  x5: ['DOMICILIO', 'texto 5'],
-  x6: ['INFORMACIÓN', 'Ej: Chimbas'],
-  x7: ['INFORMACIÓN', 'Ej: San Juan'],
-
-  // Título 5 (Vehículo)
-  x8: ['DOMINIO', 'texto 8'],
-  x9: ['INFORMACIÓN', 'Ej: AAA123'],
-  x10: ['MARCA', 'texto 10'],
-  x11: ['INFORMACIÓN', 'Ej: Volkswagen'],
-  x12: ['AÑO', 'texto 12'],
-  x13: ['INFORMACIÓN', 'Ej: 2024'],
-  x14: ['MODELO', 'texto 14'],
-  x15: ['INFORMACIÓN', 'Ej: Gacel'],
-
-  // Título 6 (Motor)
-  x16: ['MARCA', 'texto 16'],
-  x17: ['INFORMACIÓN', 'Ej: Marca motor'],
-  x18: ['MOTOR', 'texto 18'],
-  x19: ['INFORMACIÓN', 'Ej: N° de motor'],
-  x20: ['COMBUSTIBLE', 'texto 20'],
-  x21: ['INFORMACIÓN', 'Ej: Nafta / GNC'],
-
-  // Título 7 (Chasis)
-  x22: ['MARCA', 'texto 22'],
-  x23: ['INFORMACIÓN', 'Ej: Marca chasis'],
-  x24: ['CHASIS', 'texto 24'],
-  x25: ['INFORMACIÓN', 'Ej: N° de chasis'],
-  x26: ['TIPO VEHÍCULO', 'texto 26'],
-  x27: ['INFORMACIÓN', 'Ej: Automóvil'],
-
-  // Parte inferior
-  x28: ['TRT', 'texto 28'],
-  x29: ['INFORMACIÓN', 'Ej: TRT'],
-  x30: ['REGISTRO', 'texto 30'],
-  x31: ['TEXTO 31', 'Ej: N° registro'],
-  x32: ['RESULTADO', 'texto 32'],
-  x33: ['APTO', 'Ej: APTO'],
-
-  // Fechas (cajas izquierda y derecha)
-  x34: ['EMISIÓN', 'texto 34'],
-  x35: ['INFORMACIÓN', 'DD/MM/AAAA'],
-  x36: ['VENCE', 'texto 36'],
-  x37: ['INFORMACIÓN', 'DD/MM/AAAA'],
-
-  // Caja grande izquierda
+// VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
+const V2_TEXTOS = {
+  // ----- Títulos -----
+  t1: ['TÍTULO 1', 'título 1'],   // arriba de todo
+  t2: ['TÍTULO 2', 'título 2'],   // segunda franja, izquierda
+  t3: ['TÍTULO 3', 'título 3'],   // segunda franja, medio
+  t4: ['TÍTULO 4', 'título 4'],   // segunda franja, derecha
+  t5: ['TÍTULO 5', 'título 5'],   // tercera franja
+  t6: ['TÍTULO 6', 'título 6'],   // cuarta franja
+  t7: ['TÍTULO 7', 'título 7'],   // quinta franja
+  // ----- Sección A, renglón 1 -----
+  x1: ['TEXTO 1', 'texto 1'],
+  x2: ['INFORMACIÓN', 'texto 2'],
+  x3: ['INFORMACIÓN', 'texto 3'],
+  x4: ['INFORMACIÓN', 'texto 4'],
+  // ----- Sección A, renglón 2 -----
+  x5: ['TEXTO 5', 'texto 5'],
+  x6: ['INFORMACIÓN', 'texto 6'],
+  x7: ['INFORMACIÓN', 'texto 7'],
+  // ----- Título 5, izquierda arriba -----
+  x8: ['TEXTO 8', 'texto 8'],
+  x9: ['INFORMACIÓN', 'texto 9'],
+  // ----- Título 5, derecha arriba -----
+  x10: ['TEXTO 10', 'texto 10'],
+  x11: ['INFORMACIÓN', 'texto 11'],
+  // ----- Título 5, izquierda abajo -----
+  x12: ['TEXTO 12', 'texto 12'],
+  x13: ['INFORMACIÓN', 'texto 13'],
+  // ----- Título 5, derecha abajo -----
+  x14: ['TEXTO 14', 'texto 14'],
+  x15: ['INFORMACIÓN', 'texto 15'],
+  // ----- Título 6, izquierda y medio -----
+  x16: ['TEXTO 16', 'texto 16'],
+  x17: ['INFORMACIÓN', 'texto 17'],
+  x18: ['TEXTO 18', 'texto 18'],
+  x19: ['INFORMACIÓN', 'texto 19'],
+  // ----- Título 6, derecha -----
+  x20: ['TEXTO 20', 'texto 20'],
+  x21: ['INFORMACIÓN', 'texto 21'],
+  // ----- Título 7, izquierda y medio -----
+  x22: ['TEXTO 22', 'texto 22'],
+  x23: ['INFORMACIÓN', 'texto 23'],
+  x24: ['TEXTO 24', 'texto 24'],
+  x25: ['INFORMACIÓN', 'texto 25'],
+  // ----- Título 7, derecha -----
+  x26: ['TEXTO 26', 'texto 26'],
+  x27: ['INFORMACIÓN', 'texto 27'],
+  // ----- Abajo, renglón 1 -----
+  x28: ['TEXTO 28', 'texto 28'],
+  x29: ['INFORMACIÓN', 'texto 29'],
+  x30: ['TEXTO 30', 'texto 30'],
+  x31: ['TEXTO 31', 'texto 31'],
+  // ----- Abajo, renglón 2 -----
+  x32: ['TEXTO 32', 'texto 32'],
+  x33: ['TEXTO 33', 'texto 33'],
+  // ----- Caja izquierda, renglón -----
+  x34: ['TEXTO 34', 'texto 34'],
+  x35: ['INFORMACIÓN', 'texto 35'],
+  // ----- Caja derecha, renglón -----
+  x36: ['TEXTO 36', 'texto 36'],
+  x37: ['INFORMACIÓN', 'texto 37'],
+  // ----- Caja grande izquierda -----
   x38: ['TEXTO 38', 'texto 38'],
   x39: ['TEXTO 39', 'texto 39'],
   x40: ['TEXTO 40', 'texto 40'],
-
-  // Pie (abajo a la derecha)
-  x41: ['CNI-QR', 'texto 41']
+  // ----- Pie, abajo a la derecha -----
+  x41: ['INFORMACIÓN', 'texto 41'],
 };
+
 // ===== de acá para abajo es el dibujo, no hace falta tocarlo =====
 const V2_FILAS = [[[1,67,434,40.2,1],[2,287,431,49.4,0],[3,1512,431,49.4,0],[4,1919,431,49.4,0],2171],[[5,58,507,40.2,1],[6,453,504,49.4,0],[7,701,504,49.4,0],2171],[[8,58,694,40.5,1],[9,253,691,49.4,0],640],[[10,680,683,49.4,1],[11,943,683,49.4,0],2171],[[12,58,764,49.4,1],[13,318,764,49.4,0],640],[[14,668,760,49.4,1],[15,930,760,49.4,0],2171],[[16,52,919,49.4,1],[17,326,919,49.4,0],[18,777,919,49.4,1],[19,1040,919,49.4,0],1482],[[20,1517,922,49.4,1],[21,1777,922,49.4,0],2171],[[22,53,1078,49.4,1],[23,327,1078,49.4,0],[24,777,1078,49.4,1],[25,1040,1078,49.4,0],1482],[[26,1511,1077,49.4,1],[27,1773,1077,49.4,0],2171],[[28,48,1188,49.4,1],[29,323,1188,49.4,0],[30,1213,1188,49.4,1],[31,1476,1188,49.4,1],2171],[[32,52,1276,32.5,1],[33,273,1274,49.4,1],2171],[[34,53,1345,46.5,1],[35,301,1344,49.4,0],1096],[[36,1179,1349,34.2,1],[37,1377,1344,49.4,0],2171],[[38,66,1405,34.6,1],1096],[[39,66,1453,41.7,1],1096],[[40,66,1505,41.7,1],1096],[[41,1645,1540,32.5,0],2171]];
 const V2_FIJOS = [1, 5, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36];

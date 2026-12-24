@@ -2,36 +2,32 @@
 // La página le agrega sola "Ejemplo: " adelante. No salen en la tarjeta.
 const EJEMPLOS = {
   // ===== FRENTE (las secciones se llaman igual que en la página) =====
-  // Sección 2: Datos del Titular
-  sub1: 'Juan Pérez',                    // NOMBRE / RAZÓN SOCIAL (arriba izquierda)
-  sub2: '12.345.678',                    // DNI / CUIT (arriba derecha)
-  sub3: 'Chimbas',                       // LOCALIDAD (abajo izquierda)
-  sub4: 'San Juan',                      // PROVINCIA (abajo en el medio)
-
-  // Sección 3: Datos del Vehículo
-  sub5: 'AAA123',                        // DOMINIO / PATENTE (arriba izquierda)
-  sub6: 'Volkswagen',                    // MARCA (arriba derecha)
-  sub7: '2024',                          // AÑO (abajo izquierda)
-  sub8: 'Gacel',                         // MODELO (abajo derecha)
-
-  // Sección 4: Motor
-  sub9: 'Marca motor',                   // MARCA MOTOR (izquierda)
-  sub10: '12345678',                     // N° MOTOR (en el medio)
-  sub11: 'Nafta / GNC',                  // COMBUSTIBLE (derecha)
-
-  // Sección 5: Chasis / Cuadro
-  sub12: 'Marca chasis',                 // MARCA CHASIS (izquierda)
-  sub13: '8AFZZZ...',                    // N° CHASIS (en el medio)
-  sub14: 'Automóvil',                    // TIPO DE VEHÍCULO (derecha)
-
-  // Sección 6: Parte de abajo
-  sub15: 'TRT',                          // TRT (arriba a la derecha)
-  sub16: '00001',                        // REGISTRO (debajo, a la izquierda)
-  sub17: 'APTO',                         // RESULTADO (caja izquierda, renglón de arriba)
-  sub18: 'EMISIÓN: DD/MM/AAAA',          // texto de la caja grande izquierda
-  sub19: 'Sin observaciones',            // OBSERVACIONES (caja derecha, renglón de arriba)
-  sub20: 'VENCE: DD/MM/AAAA',            // texto de la caja grande derecha
-  sub21: 'CNI-QR',                       // texto del pie (abajo de todo, a la derecha)
+  // Sección 2
+  sub1: 'información del subtítulo 1',   // arriba izquierda
+  sub2: 'información del subtítulo 2',   // arriba derecha
+  sub3: 'información del subtítulo 3',   // abajo izquierda
+  sub4: 'información del subtítulo 4',   // abajo en el medio
+  // Sección 3
+  sub5: 'información del subtítulo 5',   // arriba izquierda
+  sub6: 'información del subtítulo 6',   // arriba derecha
+  sub7: 'información del subtítulo 7',   // abajo izquierda
+  sub8: 'información del subtítulo 8',   // abajo derecha
+  // Sección 4
+  sub9: 'información del subtítulo 9',   // izquierda
+  sub10: 'información del subtítulo 10', // en el medio
+  sub11: 'información del subtítulo 11', // derecha
+  // Sección 5
+  sub12: 'información del subtítulo 12', // izquierda
+  sub13: 'información del subtítulo 13', // en el medio
+  sub14: 'información del subtítulo 14', // derecha
+  // Sección 6 (parte de abajo)
+  sub15: 'información del subtítulo 15', // arriba a la derecha
+  sub16: 'información del subtítulo 16', // debajo, a la izquierda
+  sub17: 'información del subtítulo 17', // caja izquierda, renglón de arriba
+  sub18: 'texto de la caja grande izquierda',
+  sub19: 'información del subtítulo 19', // caja derecha, renglón de arriba
+  sub20: 'texto de la caja grande derecha',
+  sub21: 'texto del pie',                // abajo de todo, a la derecha
 
   // ===== DORSO =====
   lat: 'número de registro',             // texto vertical de la izquierda

@@ -2,87 +2,78 @@
 // No borres comillas ni comas. Un apóstrofo se escribe así: \'
 // En los subtítulos: ['lo que va en negrita', 'la información']
 
-// =========================================================================
-// TEXTOS POR DEFECTO - FRENTE
-// Formato de subtítulos: ['SUBTÍTULO EN NEGRITA', 'INFORMACIÓN']
-// =========================================================================
-
+// ==================== FRENTE ====================
 const TEXTOS_FRENTE = {
-  // Título superior
-  tituloPrincipal: 'REVISIÓN TÉCNICA VEHICULAR',
 
-  // Sección 1: Datos del Titular
-  titulo1: 'DATOS DEL TITULAR',
-  sub1: ['NOMBRE / RAZÓN SOCIAL', 'INFORMACIÓN'],
-  sub2: ['DNI / CUIT', 'INFORMACIÓN'],
-  sub3: ['LOCALIDAD', 'INFORMACIÓN'],
-  sub4: ['PROVINCIA', 'INFORMACIÓN'],
+  // ----- Título principal -----
+  tituloPrincipal: 'TÍTULO',
 
-  // Sección 2: Datos del Vehículo
-  titulo2: 'DATOS DEL VEHÍCULO',
-  sub5: ['DOMINIO / PATENTE', 'INFORMACIÓN'],
-  sub6: ['MARCA', 'INFORMACIÓN'],
-  sub7: ['AÑO', 'INFORMACIÓN'],
-  sub8: ['MODELO', 'INFORMACIÓN'],
+  // ----- Sección del título 1 -----
+  titulo1: 'TÍTULO',
+  sub1: ['SUBTÍTULO 1', 'INFORMACIÓN'],   // arriba izquierda
+  sub2: ['SUBTÍTULO 2', 'INFORMACIÓN'],   // arriba derecha
+  sub3: ['SUBTÍTULO 3', 'INFORMACIÓN'],   // abajo izquierda
+  sub4: ['SUBTÍTULO 4', 'INFORMACIÓN'],   // abajo centro
 
-  // Sección 3: Motor
-  titulo3: 'MOTOR',
-  sub9: ['MARCA MOTOR', 'INFORMACIÓN'],
-  sub10: ['N° MOTOR', 'INFORMACIÓN'],
-  sub11: ['COMBUSTIBLE', 'INFORMACIÓN'],
+  // ----- Sección del título 2 -----
+  titulo2: 'TÍTULO',
+  sub5: ['SUBTÍTULO 5', 'INFORMACIÓN'],
+  sub6: ['SUBTÍTULO 6', 'INFORMACIÓN'],
+  sub7: ['SUBTÍTULO 7', 'INFORMACIÓN'],
+  sub8: ['SUBTÍTULO 8', 'INFORMACIÓN'],
 
-  // Sección 4: Chasis
-  titulo4: 'CHASIS / CUADRO',
-  sub12: ['MARCA CHASIS', 'INFORMACIÓN'],
-  sub13: ['N° CHASIS', 'INFORMACIÓN'],
-  sub14: ['TIPO DE VEHÍCULO', 'INFORMACIÓN'],
+  // ----- Sección del título 3 -----
+  titulo3: 'TÍTULO',
+  sub9: ['SUBTÍTULO 9', 'INFORMACIÓN'],   // izquierda
+  sub10: ['SUBTÍTULO 10', 'INFORMACIÓN'],   // centro
+  sub11: ['SUBTÍTULO 11', 'INFORMACIÓN'],   // derecha
 
-  // Parte inferior: Resultado y Vigencia
-  sub15: ['TRT', 'INFORMACIÓN'],
-  sub16: ['REGISTRO', 'INFORMACIÓN'],
-  sub17: ['RESULTADO', 'INFORMACIÓN'],
-  sub19: ['OBSERVACIONES', 'INFORMACIÓN'],
+  // ----- Sección del título 4 -----
+  titulo4: 'TÍTULO',
+  sub12: ['SUBTÍTULO 12', 'INFORMACIÓN'],   // izquierda
+  sub13: ['SUBTÍTULO 13', 'INFORMACIÓN'],   // centro
+  sub14: ['SUBTÍTULO 14', 'INFORMACIÓN'],   // derecha
 
-  // Cajas grandes inferiores
-  sub18: ['EMISIÓN: DD/MM/AAAA'],
-  sub20: ['VENCE: DD/MM/AAAA'],
+  // ----- Parte de abajo -----
+  sub15: ['SUBTÍTULO 15', 'INFORMACIÓN'],
+  sub16: ['SUBTÍTULO 16', 'INFORMACIÓN'],
+  sub17: ['SUBTÍTULO 17', 'INFORMACIÓN'],
+  sub18: ['SUBTÍTULO 18 INFORMACIÓN'],   // caja grande izquierda
+  sub19: ['SUBTÍTULO 19', 'INFORMACIÓN'],
+  sub20: ['SUBTÍTULO 20 INFORMACIÓN'],   // caja grande derecha
+  sub21: ['SUBTÍTULO 21'],   // pie
 
-  // Pie de página
-  sub21: ['CNI-QR'],
-
-  // Sellos
-  selloFondo: 'APTO',
-  tinta1: 'TEXTO PRINCIPAL',
+  // ----- Sellos -----
+  selloFondo: 'APTO',   // el grande de fondo
+  tinta1: 'TEXTO PRINCIPAL',   // sello de tinta
   tinta2: 'TEXTO SECUNDARIO',
-  tinta3: 'TEXTO TERCERO'
+  tinta3: 'TEXTO TERCERO',
 };
 
-// =========================================================================
-// TEXTOS POR DEFECTO - DORSO
-// =========================================================================
-
+// ==================== DORSO ====================
 const TEXTOS_DORSO = {
-  // Parte superior
-  titulo: 'TÍTULO DEL DORSO',
+
+  // ----- Arriba -----
+  titulo: 'TÍTULO',
   subtitulo: 'SUBTÍTULO',
-  texto1: 'TEXTO 1',
+  texto1: 'TEXTO 1',   // la fila chiquita que se repite
   texto2: 'TEXTO 2',
 
-  // Texto vertical a la izquierda
+  // ----- Izquierda -----
   textoVertical: 'CÓDIGO QR',
 
-  // Sello
+  // ----- Sello -----
   selloTitulo: 'TÍTULO DEL SELLO',
   selloFecha: 'FECHA DEL SELLO',
   selloLocal: 'LOCAL DEL SELLO',
   marcaDeAgua: 'XYZ',
 
-  // Parte inferior
+  // ----- Abajo -----
   letrasCirculo: 'ABC',
-  textoIzquierdo: 'TEXTO IZQUIERDO',
-  logo: 'LOGO',
-  textoDerecho: 'TEXTO DERECHO',
+  textoIzquierdo: 'TEXTO 3',
+  logo: 'LOGO',   // si no hay logo.png
+  textoDerecho: 'TEXTO 3',
 
-  // Enlace del código QR (dejar vacío si va en blanco)
-  linkQR: ''
+  // ----- Código QR -----
+  linkQR: '',
 };
