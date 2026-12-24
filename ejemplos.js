@@ -2,38 +2,38 @@
 // La página le agrega sola "Ejemplo: " adelante. No salen en la tarjeta.
 const EJEMPLOS = {
   // ===== FRENTE (las secciones se llaman igual que en la página) =====
-  // Sección 2
-  sub1: 'información del subtítulo 1',   // arriba izquierda
-  sub2: 'información del subtítulo 2',   // arriba derecha
-  sub3: 'información del subtítulo 3',   // abajo izquierda
-  sub4: 'información del subtítulo 4',   // abajo en el medio
-  // Sección 3
-  sub5: 'información del subtítulo 5',   // arriba izquierda
-  sub6: 'información del subtítulo 6',   // arriba derecha
-  sub7: 'información del subtítulo 7',   // abajo izquierda
-  sub8: 'información del subtítulo 8',   // abajo derecha
-  // Sección 4
-  sub9: 'información del subtítulo 9',   // izquierda
-  sub10: 'información del subtítulo 10', // en el medio
-  sub11: 'información del subtítulo 11', // derecha
-  // Sección 5
-  sub12: 'información del subtítulo 12', // izquierda
-  sub13: 'información del subtítulo 13', // en el medio
-  sub14: 'información del subtítulo 14', // derecha
+  // Sección 2 (Datos del titular y localidad)
+  sub1: 'VELAZQUEZ JOSE MAXIMILIANO',      // arriba izquierda (Nombre)
+  sub2: 'DNI 30.805.065',                  // arriba derecha (Documento)
+  sub3: 'CAPITAL',                         // abajo izquierda (Localidad)
+  sub4: 'SAN JUAN',                        // abajo en el medio (Provincia)
+  // Sección 3 (Vehículo)
+  sub5: 'NTQ301',                          // arriba izquierda (Dominio)
+  sub6: 'RENAULT',                         // arriba derecha (Marca)
+  sub7: '2014',                            // abajo izquierda (Año)
+  sub8: 'NUEVO LOGAN AUTHENTIQUE 1.6',     // abajo derecha (Modelo)
+  // Sección 4 (Motor)
+  sub9: 'RENAULT',                         // izquierda (Marca motor)
+  sub10: 'K7MA812UA25530',                 // en el medio (N° motor)
+  sub11: 'NAFTA - GNC',                    // derecha (Combustible)
+  // Sección 5 (Carrocería / Chasis)
+  sub12: 'RENAULT',                        // izquierda (Marca chasis)
+  sub13: '93Y4SRBE4EJ948190',              // en el medio (N° chasis)
+  sub14: 'SEDAN 4 PTAS',                   // derecha (Tipo vehículo)
   // Sección 6 (parte de abajo)
-  sub15: 'información del subtítulo 15', // arriba a la derecha
-  sub16: 'información del subtítulo 16', // debajo, a la izquierda
-  sub17: 'información del subtítulo 17', // caja izquierda, renglón de arriba
-  sub18: 'texto de la caja grande izquierda',
-  sub19: 'información del subtítulo 19', // caja derecha, renglón de arriba
-  sub20: 'texto de la caja grande derecha',
-  sub21: 'texto del pie',                // abajo de todo, a la derecha
+  sub15: '80',                             // arriba a la derecha (N° registro)
+  sub16: 'APTO',                           // debajo, a la izquierda (Resultado)
+  sub17: '14/12/2026',                     // caja izquierda, renglón de arriba (Fecha emisión)
+  sub18: 'M1- HASTA 8 PLAZAS MAS CONDUCTOR Y C-PARTICULAR', // texto de la caja grande izquierda (Clasificación)
+  sub19: '14/12/2027',                     // caja derecha, renglón de arriba (Vencimiento)
+  sub20: 'FRANCISCO FERNANDEZ - ING. MECANICO M.P 4701', // texto de la caja grande derecha (Sello/Director)
+  sub21: 'FIRMA Y SELLO DIRECTOR TECNICO', // abajo de todo, a la derecha (Pie)
 
   // ===== DORSO =====
-  lat: 'número de registro',             // texto vertical de la izquierda
-  num: 'ABC',                            // letras del círculo
-  st: 'título del sello',
-  sf: '24/12/2026',                      // fecha del sello
-  sl: 'nombre del local',
-  w: 'XYZ',                              // marca de agua
+  lat: '80',                               // texto vertical de la izquierda (número de registro)
+  num: 'RTO',                              // letras del círculo
+  st: 'APTO',                              // título del sello
+  sf: '14/12/2026',                        // fecha del sello
+  sl: 'TECNITRANS SAN JUAN SRL',           // nombre del local
+  w: 'TECNITRANS',                         // marca de agua
 };

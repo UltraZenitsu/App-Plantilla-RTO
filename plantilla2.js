@@ -1,13 +1,13 @@
 // VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
 const V2_TEXTOS = {
-  // ----- Títulos -----
-  t1: ['TÍTULO 1', 'título 1'],   // arriba de todo
-  t2: ['TÍTULO 2', 'título 2'],   // segunda franja, izquierda
-  t3: ['TÍTULO 3', 'título 3'],   // segunda franja, medio
-  t4: ['TÍTULO 4', 'título 4'],   // segunda franja, derecha
-  t5: ['TÍTULO 5', 'título 5'],   // tercera franja
-  t6: ['TÍTULO 6', 'título 6'],   // cuarta franja
-  t7: ['TÍTULO 7', 'título 7'],   // quinta franja
+   // ----- Títulos -----
+  t1: ['VEHÍCULOS DE JURISDICCIÓN LOCAL', 'título 1'],   // arriba de todo
+  t2: ['CESV', 'título 2'],   // segunda franja, izquierda
+  t3: ['AGENCIA DE SEGURIDAD VIAL', 'título 3'],   // segunda franja, medio
+  t4: ['MINISTERIO DE TRANSPORTE', 'título 4'],   // segunda franja, derecha
+  t5: ['VEHÍCULO', 'título 5'],   // tercera franja
+  t6: ['MOTOR', 'título 6'],   // cuarta franja
+  t7: ['CARROCERÍA', 'título 7'],   // quinta franja
   // ----- Sección A, renglón 1 -----
   x1: ['TEXTO 1', 'texto 1'],
   x2: ['INFORMACIÓN', 'texto 2'],
