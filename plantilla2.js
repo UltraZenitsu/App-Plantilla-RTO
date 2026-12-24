@@ -1,70 +1,70 @@
 // VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
 const V2_TEXTOS = {
   // ----- Títulos -----
-  t1: ['VEHÍCULOS DE JURISDICCIÓN LOCAL', 'título 1'],   // arriba de todo
-  t2: ['CESV', 'título 2'],   // segunda franja, izquierda
-  t3: ['AGENCIA DE SEGURIDAD VIAL', 'título 3'],   // segunda franja, medio
-  t4: ['MINISTERIO DE TRANSPORTE', 'título 4'],   // segunda franja, derecha
-  t5: ['VEHÍCULO', 'título 5'],   // tercera franja
-  t6: ['MOTOR', 'título 6'],   // cuarta franja
-  t7: ['CARROCERÍA', 'título 7'],   // quinta franja
+  t1: ['TÍTULO 1', 'título 1'],   // arriba de todo
+  t2: ['TÍTULO 2', 'título 2'],   // segunda franja, izquierda
+  t3: ['TÍTULO 3', 'título 3'],   // segunda franja, medio
+  t4: ['TÍTULO 4', 'título 4'],   // segunda franja, derecha
+  t5: ['TÍTULO 5', 'título 5'],   // tercera franja
+  t6: ['TÍTULO 6', 'título 6'],   // cuarta franja
+  t7: ['TÍTULO 7', 'título 7'],   // quinta franja
   // ----- Sección A, renglón 1 -----
-  x1: ['NOMBRE', 'texto 1'],
-  x2: ['VELAZQUEZ JOSE MAXIMILIANO', 'texto 2'],
-  x3: ['DNI 30.805.065', 'texto 3'],
-  x4: ['TITULAR', 'texto 4'],
+  x1: ['TEXTO 1', 'texto 1'],
+  x2: ['INFORMACIÓN', 'texto 2'],
+  x3: ['INFORMACIÓN', 'texto 3'],
+  x4: ['INFORMACIÓN', 'texto 4'],
   // ----- Sección A, renglón 2 -----
-  x5: ['LOCALIDAD', 'texto 5'],
-  x6: ['CAPITAL', 'texto 6'],
-  x7: ['SAN JUAN', 'texto 7'],
+  x5: ['TEXTO 5', 'texto 5'],
+  x6: ['INFORMACIÓN', 'texto 6'],
+  x7: ['INFORMACIÓN', 'texto 7'],
   // ----- Título 5, izquierda arriba -----
-  x8: ['DOMINIO', 'texto 8'],
-  x9: ['NTQ301', 'texto 9'],
+  x8: ['TEXTO 8', 'texto 8'],
+  x9: ['INFORMACIÓN', 'texto 9'],
   // ----- Título 5, derecha arriba -----
-  x10: ['MARCA', 'texto 10'],
-  x11: ['RENAULT', 'texto 11'],
+  x10: ['TEXTO 10', 'texto 10'],
+  x11: ['INFORMACIÓN', 'texto 11'],
   // ----- Título 5, izquierda abajo -----
-  x12: ['AÑO', 'texto 12'],
-  x13: ['2014', 'texto 13'],
+  x12: ['TEXTO 12', 'texto 12'],
+  x13: ['INFORMACIÓN', 'texto 13'],
   // ----- Título 5, derecha abajo -----
-  x14: ['MODELO', 'texto 14'],
-  x15: ['NUEVO LOGAN AUTHENTIQUE 1.6', 'texto 15'],
+  x14: ['TEXTO 14', 'texto 14'],
+  x15: ['INFORMACIÓN', 'texto 15'],
   // ----- Título 6, izquierda y medio -----
-  x16: ['MARCA', 'texto 16'],
-  x17: ['RENAULT', 'texto 17'],
-  x18: ['N°', 'texto 18'],
-  x19: ['K7MA812UA25530', 'texto 19'],
+  x16: ['TEXTO 16', 'texto 16'],
+  x17: ['INFORMACIÓN', 'texto 17'],
+  x18: ['TEXTO 18', 'texto 18'],
+  x19: ['INFORMACIÓN', 'texto 19'],
   // ----- Título 6, derecha -----
-  x20: ['COMB.', 'texto 20'],
-  x21: ['NAFTA - GNC', 'texto 21'],
+  x20: ['TEXTO 20', 'texto 20'],
+  x21: ['INFORMACIÓN', 'texto 21'],
   // ----- Título 7, izquierda y medio -----
-  x22: ['MARCA', 'texto 22'],
-  x23: ['RENAULT', 'texto 23'],
-  x24: ['N°', 'texto 24'],
-  x25: ['93Y4SRBE4EJ948190', 'texto 25'],
+  x22: ['TEXTO 22', 'texto 22'],
+  x23: ['INFORMACIÓN', 'texto 23'],
+  x24: ['TEXTO 24', 'texto 24'],
+  x25: ['INFORMACIÓN', 'texto 25'],
   // ----- Título 7, derecha -----
-  x26: ['TIPO', 'texto 26'],
-  x27: ['SEDAN 4 PTAS', 'texto 27'],
+  x26: ['TEXTO 26', 'texto 26'],
+  x27: ['INFORMACIÓN', 'texto 27'],
   // ----- Abajo, renglón 1 -----
-  x28: ['TRT', 'texto 28'],
-  x29: ['TECNITRANS SAN JUAN SRL', 'texto 29'],
-  x30: ['NUMERO DE REGISTRO', 'texto 30'],
-  x31: ['80', 'texto 31'],
+  x28: ['TEXTO 28', 'texto 28'],
+  x29: ['INFORMACIÓN', 'texto 29'],
+  x30: ['TEXTO 30', 'texto 30'],
+  x31: ['TEXTO 31', 'texto 31'],
   // ----- Abajo, renglón 2 -----
-  x32: ['RESULTADO DE LA INSPECCION', 'texto 32'],
-  x33: ['APTO', 'texto 33'],
+  x32: ['TEXTO 32', 'texto 32'],
+  x33: ['TEXTO 33', 'texto 33'],
   // ----- Caja izquierda, renglón -----
-  x34: ['FECHA DE EMISION', 'texto 34'],
-  x35: ['14/12/2026', 'texto 35'],
+  x34: ['TEXTO 34', 'texto 34'],
+  x35: ['INFORMACIÓN', 'texto 35'],
   // ----- Caja derecha, renglón -----
-  x36: ['VENCE', 'texto 36'],
-  x37: ['14/12/2027', 'texto 37'],
+  x36: ['TEXTO 36', 'texto 36'],
+  x37: ['INFORMACIÓN', 'texto 37'],
   // ----- Caja grande izquierda -----
-  x38: ['CLASIFICACION', 'texto 38'],
-  x39: ['M1- HASTA 8 PLAZAS MAS CONDUCTOR Y', 'texto 39'],
-  x40: ['C-PARTICULAR', 'texto 40'],
+  x38: ['TEXTO 38', 'texto 38'],
+  x39: ['TEXTO 39', 'texto 39'],
+  x40: ['TEXTO 40', 'texto 40'],
   // ----- Pie, abajo a la derecha -----
-  x41: ['FIRMA Y SELLO DIRECTOR TECNICO', 'texto 41'],
+  x41: ['INFORMACIÓN', 'texto 41'],
 };
 
 // ===== de acá para abajo es el dibujo, no hace falta tocarlo =====
@@ -93,9 +93,45 @@ let w=0;mover(g,d.p,'v2x'+n,X,V2Y(y),()=>{w=escribe(t,X,V2Y(y),size,b,Math.max(3
 g.restore();
 if(d.wm.pos==='adelante')marca();
 }
+// ----- CARGA RÁPIDA: clave del texto pegado -> casilleros que llena -----
+const V2_CLAVES = {
+  'NOMBRE':['x2'], 'DNI':['x3'], 'TITULAR/TIPO':['x4'], 'TITULAR':['x4'], 'TIPO':['x4'],
+  'LOCALIDAD':['x6'], 'PROVINCIA':['x7'], 'DOMINIO/PATENTE':['x9'], 'DOMINIO':['x9'], 'PATENTE':['x9'],
+  'MARCA':['x11','x17','x23'], 'AÑO':['x13'], 'MODELO':['x15'], 'MOTOR':['x19'], 'COMBUSTIBLE':['x21'],
+  'CHASIS':['x25'], 'TIPO VEHICULO':['x27'], 'TRT':['x29'], 'REGISTRO':['x31'], 'RESULTADO':['x33'],
+  'EMISION':['x35'], 'VENCE':['x37']
+};
+// ignora mayúsculas, tildes y espacios de más
+const v2Clave = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').replace(/ ?\/ ?/g,'/').trim();
+
+function cargaRapida(inputs){
+const caja=el('details',form);caja.open=true;el('summary',caja,'⚡ Carga rápida');
+const l=el('label',caja,'Pegá los datos, uno por renglón'),area=el('textarea',l);area.rows=8;area.placeholder='NOMBRE: ...\nDNI: ...\nMARCA: ...';
+const boton=el('button',caja,'Transferir a tarjeta');boton.type='button';
+// que la barra de abajo no reaparezca encima del botón justo al tocarlo
+boton.onmousedown=e=>e.preventDefault();
+const aviso=el('p',caja);aviso.className='tip';aviso.setAttribute('role','status');
+const mapa={};for(const k in V2_CLAVES)mapa[v2Clave(k)]=V2_CLAVES[k];
+boton.onclick=()=>{let puestos=0;const sobran=[];
+for(const renglon of area.value.split('\n')){if(!renglon.trim())continue;
+const corte=renglon.indexOf(':'),destinos=corte>0&&mapa[v2Clave(renglon.slice(0,corte))];let valor=renglon.slice(corte+1).trim();
+if(!destinos){sobran.push(renglon.trim());continue}
+if(!valor)continue;
+for(const k of destinos){let t=valor;
+if(k==='x3'||k==='x7'){t=t.replace(/^\(\s*|\s*\)$/g,'');if(!(d.u['par'+k.slice(1)]??true))t='('+t+')'}
+d.v2[k][0]=MAY(t);inputs[k].value=d.v2[k][0]}
+puestos++}
+if(!puestos){aviso.textContent='No encontré datos. Usá el formato CLAVE: VALOR.';return}
+changed();cuenta();
+// si todo se reconoció, se limpia para el próximo; si no, queda para corregir
+if(sobran.length)aviso.textContent='Datos transferidos a la tarjeta. No reconocí: '+sobran.join(' | ');
+else{area.value='';aviso.textContent='Datos transferidos a la tarjeta'}};
+}
+
 // casilleros del formulario de la versión 2.0
 function formularioV2(){
-const uno=(k,nombre,fijo,rect)=>{const[i]=field(nombre,[[d.v2[k][0],t=>d.v2[k][0]=t,0,'',fijo?'nombre':'texto']]);i.placeholder='Ejemplo: '+d.v2[k][1];if(rect)link(rect,[i]);
+const inputs={};cargaRapida(inputs);
+const uno=(k,nombre,fijo,rect)=>{const[i]=field(nombre,[[d.v2[k][0],t=>d.v2[k][0]=t,0,'',fijo?'nombre':'texto']]);i.placeholder='Ejemplo: '+d.v2[k][1];inputs[k]=i;if(rect)link(rect,[i]);
 i.addEventListener('focus',()=>{if(i.value==='INFORMACIÓN')setTimeout(()=>i.select())});
 if(k==='x3'||k==='x7'){const c='par'+k.slice(1),b=document.createElement('button');b.type='button';b.className='sec';const pinta=()=>b.textContent=(d.u[c]??true)?'🔒 Paréntesis fijos':'🔓 Paréntesis libres';pinta();cur.append(b);
 b.onclick=()=>{const fijos=!(d.u[c]??true);d.u[c]=fijos;let t=d.v2[k][0];t=fijos?t.replace(/^\s*\(|\)\s*$/g,''):'('+t+')';d.v2[k][0]=i.value=t;pinta();changed()}}};
