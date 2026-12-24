@@ -2,78 +2,87 @@
 // No borres comillas ni comas. Un apóstrofo se escribe así: \'
 // En los subtítulos: ['lo que va en negrita', 'la información']
 
-// ==================== FRENTE ====================
+// =========================================================================
+// TEXTOS POR DEFECTO - FRENTE
+// Formato de subtítulos: ['SUBTÍTULO EN NEGRITA', 'INFORMACIÓN']
+// =========================================================================
+
 const TEXTOS_FRENTE = {
+  // Título superior
+  tituloPrincipal: 'REVISIÓN TÉCNICA VEHICULAR',
 
-  // ----- Título principal -----
-  tituloPrincipal: 'VEHÍCULOS DE JURISDICCIÓN LOCAL',
+  // Sección 1: Datos del Titular
+  titulo1: 'DATOS DEL TITULAR',
+  sub1: ['NOMBRE / RAZÓN SOCIAL', 'INFORMACIÓN'],
+  sub2: ['DNI / CUIT', 'INFORMACIÓN'],
+  sub3: ['LOCALIDAD', 'INFORMACIÓN'],
+  sub4: ['PROVINCIA', 'INFORMACIÓN'],
 
-  // ----- Sección del título 1 -----
-  titulo1: 'CESV - AGENCIA DE SEGURIDAD VIAL - MINISTERIO DE TRANSPORTE',
-  sub1: ['NOMBRE', 'ZALAZAR RADICETTI JESUS RODRIGO'],   // arriba izquierda
-  sub2: ['TITULAR - DOC.:', 'D.N.I. 41721027'],   // arriba derecha
-  sub3: ['LOCALIDAD:', 'RAWSON SAN JUAN'],   // abajo izquierda
-  sub4: ['DOMICILIO:', 'MZNA H CASA 14 N°: S/N Piso: - Depto.: -'],   // abajo centro
+  // Sección 2: Datos del Vehículo
+  titulo2: 'DATOS DEL VEHÍCULO',
+  sub5: ['DOMINIO / PATENTE', 'INFORMACIÓN'],
+  sub6: ['MARCA', 'INFORMACIÓN'],
+  sub7: ['AÑO', 'INFORMACIÓN'],
+  sub8: ['MODELO', 'INFORMACIÓN'],
 
-  // ----- Sección del título 2 -----
-  titulo2: 'VEHÍCULO',
-  sub5: ['DOMINIO', 'CPW701'],
-  sub6: ['MARCA', 'VOLKSWAGEN'],
-  sub7: ['AÑO', '1999'],
-  sub8: ['MODELO', 'GOL GL 1.6MI'],
-
-  // ----- Sección del título 3 -----
+  // Sección 3: Motor
   titulo3: 'MOTOR',
-  sub9: ['MARCA', 'VOLKSWAGEN.'],   // izquierda
-  sub10: ['N°', 'UNF009907'],   // centro
-  sub11: ['COMB.', 'NAFTA/GNC'],   // derecha
+  sub9: ['MARCA MOTOR', 'INFORMACIÓN'],
+  sub10: ['N° MOTOR', 'INFORMACIÓN'],
+  sub11: ['COMBUSTIBLE', 'INFORMACIÓN'],
 
-  // ----- Sección del título 4 -----
-  titulo4: 'CARROCERÍA',
-  sub12: ['MARCA', 'VOLKSWAGEN'],   // izquierda
-  sub13: ['N°', '9BWZZZ373WT092892'],   // centro
-  sub14: ['TIPO', 'SEDAN 5 PTAS (PRIVADO)'],   // derecha
+  // Sección 4: Chasis
+  titulo4: 'CHASIS / CUADRO',
+  sub12: ['MARCA CHASIS', 'INFORMACIÓN'],
+  sub13: ['N° CHASIS', 'INFORMACIÓN'],
+  sub14: ['TIPO DE VEHÍCULO', 'INFORMACIÓN'],
 
-  // ----- Parte de abajo -----
-  sub15: ['NÚMERO DE REGISTRO', '92'],
-  sub16: ['RESULTADO DE LA INSPECCIÓN', 'APTO'],
-  sub17: ['FECHA DE EMISIÓN', '23/12/2026'],
-  sub18: ['CLASIFICACIÓN: IDENTIFICACIÓN: PRIVADO Y PARTICULAR'],   // caja grande izquierda
-  sub19: ['VENCE', '23/12/2027'],
-  sub20: [''],   // caja grande derecha
-  sub21: ['FIRMA Y SELLO DIRECTOR TÉCNICO'],   // pie
+  // Parte inferior: Resultado y Vigencia
+  sub15: ['TRT', 'INFORMACIÓN'],
+  sub16: ['REGISTRO', 'INFORMACIÓN'],
+  sub17: ['RESULTADO', 'INFORMACIÓN'],
+  sub19: ['OBSERVACIONES', 'INFORMACIÓN'],
 
-  // ----- Sellos -----
-  selloFondo: 'APTO',   // el grande de fondo
-  tinta1: 'FRANCISCO ANDRES FERNANDEZ',   // sello de tinta
-  tinta2: 'ING. MECANICO',
-  tinta3: 'M.P 4701',
+  // Cajas grandes inferiores
+  sub18: ['EMISIÓN: DD/MM/AAAA'],
+  sub20: ['VENCE: DD/MM/AAAA'],
+
+  // Pie de página
+  sub21: ['CNI-QR'],
+
+  // Sellos
+  selloFondo: 'APTO',
+  tinta1: 'TEXTO PRINCIPAL',
+  tinta2: 'TEXTO SECUNDARIO',
+  tinta3: 'TEXTO TERCERO'
 };
 
-// ==================== DORSO ====================
+// =========================================================================
+// TEXTOS POR DEFECTO - DORSO
+// =========================================================================
+
 const TEXTOS_DORSO = {
+  // Parte superior
+  titulo: 'TÍTULO DEL DORSO',
+  subtitulo: 'SUBTÍTULO',
+  texto1: 'TEXTO 1',
+  texto2: 'TEXTO 2',
 
-  // ----- Arriba -----
-  titulo: 'CERTIFICADO DE REVISION TECNICA PARA',
-  subtitulo: 'CERTIFICADO DE REVISION TECNICA PARA VEHICULOS DE JURISDICCION LOCAL',
-  texto1: 'ARGENTINA',   // la fila chiquita que se repite
-  texto2: 'REVISION TECNICA OBLIGATORIA (Ley 24449 - 26363)',
+  // Texto vertical a la izquierda
+  textoVertical: 'CÓDIGO QR',
 
-  // ----- Izquierda -----
-  textoVertical: 'CNI-QR ',
+  // Sello
+  selloTitulo: 'TÍTULO DEL SELLO',
+  selloFecha: 'FECHA DEL SELLO',
+  selloLocal: 'LOCAL DEL SELLO',
+  marcaDeAgua: 'XYZ',
 
-  // ----- Sello -----
-  selloTitulo: 'VENCIMIENTO',
-  selloFecha: '23 DE DIC. 2027',
-  selloLocal: 'TECNITRANS SANJUAN SRL',
-  marcaDeAgua: 'RTO',
+  // Parte inferior
+  letrasCirculo: 'ABC',
+  textoIzquierdo: 'TEXTO IZQUIERDO',
+  logo: 'LOGO',
+  textoDerecho: 'TEXTO DERECHO',
 
-    // ----- Abajo -----
-  letrasCirculo: 'CNRT',
-  textoIzquierdo: '',
-  logo: '',   // si no hay logo.png
-  textoDerecho: '',
-
-  // ----- Código QR -----
-  linkQR: '',
+  // Enlace del código QR (dejar vacío si va en blanco)
+  linkQR: ''
 };
