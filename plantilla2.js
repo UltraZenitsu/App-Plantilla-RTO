@@ -1,6 +1,8 @@
 // VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
 const V2_TEXTOS = {
-   // ----- Títulos -----
+// VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
+const V2_TEXTOS = {
+  // ----- Títulos -----
   t1: ['VEHÍCULOS DE JURISDICCIÓN LOCAL', 'título 1'],   // arriba de todo
   t2: ['CESV', 'título 2'],   // segunda franja, izquierda
   t3: ['AGENCIA DE SEGURIDAD VIAL', 'título 3'],   // segunda franja, medio
@@ -8,63 +10,79 @@ const V2_TEXTOS = {
   t5: ['VEHÍCULO', 'título 5'],   // tercera franja
   t6: ['MOTOR', 'título 6'],   // cuarta franja
   t7: ['CARROCERÍA', 'título 7'],   // quinta franja
+
   // ----- Sección A, renglón 1 -----
-  x1: ['TEXTO 1', 'texto 1'],
-  x2: ['INFORMACIÓN', 'texto 2'],
-  x3: ['INFORMACIÓN', 'texto 3'],
-  x4: ['INFORMACIÓN', 'texto 4'],
+  x1: ['NOMBRE', 'NOMBRE'],
+  x2: ['INFORMACIÓN', 'Apellido y Nombre'],
+  x3: ['INFORMACIÓN', 'DNI'],
+  x4: ['INFORMACIÓN', 'TITULAR'],
+
   // ----- Sección A, renglón 2 -----
-  x5: ['TEXTO 5', 'texto 5'],
-  x6: ['INFORMACIÓN', 'texto 6'],
-  x7: ['INFORMACIÓN', 'texto 7'],
+  x5: ['LOCALIDAD', 'LOCALIDAD'],
+  x6: ['INFORMACIÓN', 'Localidad'],
+  x7: ['INFORMACIÓN', 'Provincia'],
+
   // ----- Título 5, izquierda arriba -----
-  x8: ['TEXTO 8', 'texto 8'],
-  x9: ['INFORMACIÓN', 'texto 9'],
+  x8: ['DOMINIO', 'DOMINIO'],
+  x9: ['INFORMACIÓN', 'Patente'],
+
   // ----- Título 5, derecha arriba -----
-  x10: ['TEXTO 10', 'texto 10'],
-  x11: ['INFORMACIÓN', 'texto 11'],
+  x10: ['MARCA', 'MARCA'],
+  x11: ['INFORMACIÓN', 'Marca del vehículo'],
+
   // ----- Título 5, izquierda abajo -----
-  x12: ['TEXTO 12', 'texto 12'],
-  x13: ['INFORMACIÓN', 'texto 13'],
+  x12: ['AÑO', 'AÑO'],
+  x13: ['INFORMACIÓN', 'Año'],
+
   // ----- Título 5, derecha abajo -----
-  x14: ['TEXTO 14', 'texto 14'],
-  x15: ['INFORMACIÓN', 'texto 15'],
+  x14: ['MODELO', 'MODELO'],
+  x15: ['INFORMACIÓN', 'Modelo'],
+
   // ----- Título 6, izquierda y medio -----
-  x16: ['TEXTO 16', 'texto 16'],
-  x17: ['INFORMACIÓN', 'texto 17'],
-  x18: ['TEXTO 18', 'texto 18'],
-  x19: ['INFORMACIÓN', 'texto 19'],
+  x16: ['MARCA', 'MARCA'],
+  x17: ['INFORMACIÓN', 'Marca del motor'],
+  x18: ['N°', 'N°'],
+  x19: ['INFORMACIÓN', 'Número de motor'],
+
   // ----- Título 6, derecha -----
-  x20: ['TEXTO 20', 'texto 20'],
-  x21: ['INFORMACIÓN', 'texto 21'],
+  x20: ['COMB.', 'COMB.'],
+  x21: ['INFORMACIÓN', 'Combustible'],
+
   // ----- Título 7, izquierda y medio -----
-  x22: ['TEXTO 22', 'texto 22'],
-  x23: ['INFORMACIÓN', 'texto 23'],
-  x24: ['TEXTO 24', 'texto 24'],
-  x25: ['INFORMACIÓN', 'texto 25'],
+  x22: ['MARCA', 'MARCA'],
+  x23: ['INFORMACIÓN', 'Marca de carrocería'],
+  x24: ['N°', 'N°'],
+  x25: ['INFORMACIÓN', 'Número de chasis'],
+
   // ----- Título 7, derecha -----
-  x26: ['TEXTO 26', 'texto 26'],
-  x27: ['INFORMACIÓN', 'texto 27'],
+  x26: ['TIPO', 'TIPO'],
+  x27: ['INFORMACIÓN', 'Tipo de vehículo'],
+
   // ----- Abajo, renglón 1 -----
-  x28: ['TEXTO 28', 'texto 28'],
-  x29: ['INFORMACIÓN', 'texto 29'],
-  x30: ['TEXTO 30', 'texto 30'],
-  x31: ['TEXTO 31', 'texto 31'],
+  x28: ['TRT:', 'TRT:'],
+  x29: ['INFORMACIÓN', 'Taller'],
+  x30: ['NÚMERO DE REGISTRO', 'REGISTRO'],
+  x31: ['INFORMACIÓN', 'Número de registro'],
+
   // ----- Abajo, renglón 2 -----
-  x32: ['TEXTO 32', 'texto 32'],
-  x33: ['TEXTO 33', 'texto 33'],
+  x32: ['RESULTADO DE LA INSPECCIÓN', 'RESULTADO'],
+  x33: ['APTO', 'APTO / RECHAZADO'],
+
   // ----- Caja izquierda, renglón -----
-  x34: ['TEXTO 34', 'texto 34'],
-  x35: ['INFORMACIÓN', 'texto 35'],
+  x34: ['FECHA DE EMISIÓN', 'EMISIÓN'],
+  x35: ['INFORMACIÓN', 'DD/MM/AAAA'],
+
   // ----- Caja derecha, renglón -----
-  x36: ['TEXTO 36', 'texto 36'],
-  x37: ['INFORMACIÓN', 'texto 37'],
+  x36: ['VENCE', 'VENCE'],
+  x37: ['INFORMACIÓN', 'DD/MM/AAAA'],
+
   // ----- Caja grande izquierda -----
-  x38: ['TEXTO 38', 'texto 38'],
-  x39: ['TEXTO 39', 'texto 39'],
-  x40: ['TEXTO 40', 'texto 40'],
+  x38: ['CLASIFICACIÓN:', 'CLASIFICACIÓN:'],
+  x39: ['IDENTIFICACIÓN:', 'IDENTIFICACIÓN:'],
+  x40: ['PRIVADO Y PARTICULAR', 'PRIVADO Y PARTICULAR'],
+
   // ----- Pie, abajo a la derecha -----
-  x41: ['INFORMACIÓN', 'texto 41'],
+  x41: ['FIRMA Y SELLO DIRECTOR TÉCNICO', 'Pie'],
 };
 
 // ===== de acá para abajo es el dibujo, no hace falta tocarlo =====
