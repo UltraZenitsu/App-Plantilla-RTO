@@ -2699,4 +2699,18 @@ $('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjec
 $('imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());for(const k of['planilla3','dorso1','codigo'])if(o[k])localStorage.setItem(k,o[k]);location.reload()}catch(x){alert('Ese archivo no es una copia válida.')}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 })();
+</script><script src="hoja.js"></script><script>
+// ----- guardar y recuperar dónde está cada cosa -----
+(()=>{const F=['p','ox','oy','s','r','wm','mw','mh','v','pl'],S=['on','x','y','s','r','op','tono','col','tex'],D=['p','off','s','r','ss','sr','xpos','xop','xtono','sop','stono','tex','pl'];
+const toma=(o,k)=>Object.fromEntries(k.filter(n=>o[n]!==undefined).map(n=>[n,o[n]]));
+const caja=document.createElement('details');document.getElementById('extras').prepend(caja);
+caja.innerHTML='<summary>📌 Posiciones</summary><button id="pg">Guardar posiciones</button><button id="pr" class="sec">Volver a las posiciones guardadas</button><p class="tip" id="pm" role="status"></p>';
+const $=i=>document.getElementById(i);
+$('pg').onclick=()=>{const t=JSON.stringify({frente:toma(d,F),tinta:toma(d.sk,S),dorso:toma(window.e2,D)});
+try{localStorage.setItem('posiciones',t)}catch(x){}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='posiciones.json';a.click();$('pm').textContent='Guardadas. Se descargó posiciones.json.'};
+$('pr').onclick=()=>{let o;try{o=JSON.parse(localStorage.getItem('posiciones'))}catch(x){}if(!o){$('pm').textContent='Todavía no guardaste posiciones.';return}
+Object.assign(d,o.frente);Object.assign(d.sk,o.tinta);Object.assign(window.e2,o.dorso);
+localStorage.setItem('planilla3',JSON.stringify(d));localStorage.setItem('dorso1',JSON.stringify(window.e2));location.reload()};
+})();
 </script></body></html>
