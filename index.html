@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Los textos se editan en textos.js -->
 <script src="textos.js"></script>
+<script src="ejemplos.js"></script>
 <script id="datos">
 
 
@@ -98,6 +99,7 @@ body[data-lado=f] #do,body[data-lado=d] #fr{display:none}#do{border:0;margin:0}
 @media print{body{padding:0}.barra{display:none}body[data-lado] #fr,body[data-lado] #do{display:block}}
 .campo{display:flex!important;align-items:center;gap:4px;margin:4px 0;opacity:1!important;font:inherit!important}.campo>input,.campo>textarea{flex:1;min-width:0}.llave{width:34px;flex:none;margin:0;padding:6px 0;background:transparent;border:0;opacity:.35;font-size:15px}
 .campo.fijo>input,.campo.fijo>textarea{opacity:.6;border-style:dashed}body.escribe .barra{display:none}textarea.may{text-transform:uppercase}input[type=range]{width:100%}
+.barra .cod{flex:1;display:flex;align-items:center;gap:6px;margin:0}.barra .cod input{width:100%;min-width:0;margin:0;padding:8px}.barra #sig{flex:1}body{padding-bottom:calc(200px + env(safe-area-inset-bottom,0px))}canvas{max-height:32vh}
 </style></head><body data-lado="f">
 <section id="fr"><div class="top"><button id="min" class="sec" aria-expanded="true">Minimizar imagen</button><canvas id="c" width="1140" height="697" aria-label="Vista previa de la planilla"></canvas></div>
 <main><h2>Frente</h2><p class="tip">Tocá un casillero en la imagen o abrí una sección. Con “siguiente” en el teclado pasás al próximo.</p><div id="form"></div>
@@ -182,7 +184,7 @@ function changed(){draw();clearTimeout(guardar);guardar=setTimeout(grabar,300)}
 function el(tag,parent,txt){const e=document.createElement(tag);if(txt)e.textContent=txt;parent.appendChild(e);return e}
 let cur;
 function field(label,values){const box=el('div',cur);box.className='f';el('span',box,label);
-return values.map(([val,set,area,cls,aria])=>{const i=el(area?'textarea':'input',box);const clave=label+' '+aria;i.value=val;if(area)i.rows=3;if(cls)i.className=cls;i.placeholder='Ejemplo: '+(aria==='nombre'?'subtítulo':aria==='información'?'información del subtítulo':aria);i.setAttribute('aria-label',label+' '+aria);i.setAttribute('autocapitalize','characters');i.enterKeyHint=area?'enter':'next';
+return values.map(([val,set,area,cls,aria])=>{const i=el(area?'textarea':'input',box);const clave=label+' '+aria;i.value=val;if(area)i.rows=3;if(cls)i.className=cls;{const n=(label.match(/Subtítulo (\d+)/)||[])[1],mio=aria!=='nombre'&&aria!=='título'&&typeof EJEMPLOS!=='undefined'&&EJEMPLOS['sub'+n];i.placeholder='Ejemplo: '+(mio||(aria==='nombre'?'subtítulo':aria==='información'?'información del subtítulo':aria))}i.setAttribute('aria-label',label+' '+aria);i.setAttribute('autocapitalize','characters');i.enterKeyHint=area?'enter':'next';
 i.oninput=()=>{set(MAY(i.value));changed();cuenta()};i.onblur=()=>i.value=MAY(i.value);
 if(!area)i.onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();const all=[...form.querySelectorAll('details[name] input:not([readonly]),details[name] textarea:not([readonly])')],n=all[all.indexOf(i)+1];if(n){n.closest('details').open=true;n.focus()}else i.blur()};candadito(i,d.u,clave,aria==='nombre'||aria==='título',changed);return i})}
 // cuántos casilleros van completos en cada sección
@@ -231,14 +233,14 @@ document.fonts.load('bold 40px Tarjeta').then(draw,()=>{});
 (async()=>{let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(e){}
 const b=document.getElementById('save');b.hidden=false;
 b.onclick=()=>(sel=null,pintar(),cv).toBlob(async png=>{try{const blob=await conDpi(png);
-if(dl)await dl.save({filename:'planilla.png',data:blob});
-else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='planilla.png';l.click()}
+if(dl)await dl.save({filename:window.nombre('frente'),data:blob});
+else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=window.nombre('frente');l.click()}
 msg.textContent='Imagen guardada.'}catch(e){msg.textContent='No se guardó la imagen. Probá de nuevo.'}})})();
 async function conDpi(b){const a=new Uint8Array(await b.arrayBuffer()),c=new Uint8Array(21),v=new DataView(c.buffer);v.setUint32(0,9);c.set([112,72,89,115],4);v.setUint32(8,23622);v.setUint32(12,23622);c[16]=1;let n=~0;for(let i=4;i<17;i++){n^=c[i];for(let j=0;j<8;j++)n=(n>>>1)^(0xedb88320&-(n&1))}v.setUint32(17,~n>>>0);return new Blob([a.slice(0,33),c,a.slice(33)],{type:'image/png'})}
 const snap=()=>{sel=null;pintar()};
 document.getElementById('print').onclick=()=>{snap();let p=document.getElementById('pp');if(!p){p=el('style',document.head);p.id='pp'}p.textContent=`@page{size:${d.mw}mm ${d.mh}mm;margin:0}@media print{.top{padding:0}canvas{width:${d.mw}mm!important;height:${d.mh}mm!important;max-width:none!important;margin:0}h2{display:none}#fr{break-after:page}}`;window.print()};
 const sh=document.getElementById('share');
-if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=()=>{snap();cv.toBlob(async b=>{try{await navigator.share({files:[new File([await conDpi(b)],'planilla.png',{type:'image/png'})]})}catch(e){}})}}
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=()=>{snap();cv.toBlob(async b=>{try{await navigator.share({files:[new File([await conDpi(b)],window.nombre('frente'),{type:'image/png'})]})}catch(e){}})}}
 let vaciar;const em=document.getElementById('empty');
 em.onclick=()=>{if(!vaciar){vaciar=1;em.textContent='Tocá otra vez para vaciar';setTimeout(()=>{vaciar=0;em.textContent='Vaciar subtítulos e información'},3000);return}vaciar=0;em.textContent='Vaciar subtítulos e información';d.c=d.c.map(()=>['','']);d.l=['',''];d.m=['',''];d.foot='';build();changed()};
 function armarTextos(F,D){const q=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n')+"'";
@@ -2619,8 +2621,8 @@ let p2=0,t2;const grabar2=()=>{try{localStorage.setItem('dorso1',JSON.stringify(
 const cambio=()=>{if(!p2)p2=requestAnimationFrame(()=>{p2=0;draw2()});clearTimeout(t2);t2=setTimeout(grabar2,300)};
 function el(t,p,x){const n=document.createElement(t);if(x)n.textContent=x;p.appendChild(n);return n}
 const cambioU=()=>cambio();
-function campo(p,label,k,url,multi){const l=el('label',p,label),i=el(multi?'textarea':'input',l);if(multi){i.rows=2;i.enterKeyHint='enter'}i.value=e[k];if(url){i.type='url';i.placeholder='https://...'}else{i.className='may';i.placeholder='Ejemplo: '+label.toLowerCase()}
-i.oninput=()=>{e[k]=url?i.value:i.value.toLocaleUpperCase('es');cambio()};if(multi)i.oninput=()=>{e[k]=i.value;cambio()};candadito(i,e.u,k,false,cambioU);return i}
+function campo(p,label,k,url,multi){const l=el('label',p,label),i=el(multi?'textarea':'input',l);if(multi){i.rows=2;i.enterKeyHint='enter'}i.value=e[k];if(url){i.type='url';i.placeholder='https://...'}else{i.className='may';i.placeholder='Ejemplo: '+((typeof EJEMPLOS!=='undefined'&&EJEMPLOS[k])||label.toLowerCase())}
+i.oninput=()=>{e[k]=url?i.value:i.value.toLocaleUpperCase('es');cambio()};if(multi)i.oninput=()=>{e[k]=i.value;cambio()};candadito(i,e.u,k,['num','st','sl','w'].includes(k),cambioU);return i}
 function sec(t,open){const s=el('details',form);s.open=open;el('summary',s,t);return s}
 function candado(p,nombre){const b=el('button',p),fs=el('fieldset',p);b.className='sec';fs.disabled=true;const pinta=()=>b.textContent=(fs.disabled?'🔒 ':'🔓 ')+nombre;pinta();b.onclick=()=>{fs.disabled=!fs.disabled;pinta()};return fs}
 function barra(p,n,k,min,max){const l=el('label',p,n),a=el('input',l),r=el('input',l);a.type='number';r.type='range';for(const i of[a,r]){Object.assign(i,{min,max});i.value=e[k];i.oninput=()=>{if(i.value===''||+i.value<min)return;e[k]=Math.min(max,+i.value);(i===a?r:a).value=e[k];cambio()}}}
@@ -2650,21 +2652,34 @@ for(const[n,k,min,max]of[['Tamaño (%)','s',30,160],['Giro (grados)','r',-180,18
 const msg=document.getElementById('msg2');
 const png=()=>new Promise(r=>cv.toBlob(async b=>r(await window.conDpi(b))));
 document.getElementById('save2').onclick=async()=>{try{const data=await png();let dl=null;try{dl=window.claude&&await window.claude.use('downloads')}catch(x){}
-if(dl)await dl.save({filename:'dorso.png',data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='dorso.png';a.click()}msg.textContent='Dorso guardado.'}catch(x){msg.textContent='No se guardó. Probá de nuevo.'}};
+if(dl)await dl.save({filename:window.nombre('dorso'),data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=window.nombre('dorso');a.click()}msg.textContent='Dorso guardado.'}catch(x){msg.textContent='No se guardó. Probá de nuevo.'}};
 const sh=document.getElementById('share2');
-if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=async()=>{try{await navigator.share({files:[new File([await png()],'dorso.png',{type:'image/png'})]})}catch(x){}}}
+if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=async()=>{try{await navigator.share({files:[new File([await png()],window.nombre('dorso'),{type:'image/png'})]})}catch(x){}}}
 document.fonts.load('40px Tarjeta').then(()=>draw2(),()=>{});document.fonts.load('bold 40px Tarjeta').then(()=>draw2(),()=>{});cargaLogo();cargaFondo();window.e2=e;
 {const s=sec('Fondo del dorso');window.elegirFondo(s,e,()=>{cargaFondo();cambio()})}
 window.opciones(form,[['titulo','Título'],['subtitulo','Subtítulo'],['texto1','Fila Texto 1'],['texto2','Texto 2'],['lat','Texto vertical'],['st','Título del sello'],['sf','Fecha del sello'],['sl','Local del sello'],['xyz','Marca de agua'],['qr','Código QR'],['num','Letras del círculo'],['texto3','Texto 3 izquierdo'],['logo','Logo'],['texto4','Texto 3 derecho']],()=>e.p,10,cambio);
 })();
 </script>
 <nav class="barra"><div><button id="tf" aria-pressed="true">Frente</button><button id="td" aria-pressed="false">Dorso</button></div>
-<div><button id="bg">💾 Guardar</button><button id="bb">Guardar las 2</button><button id="bs" hidden>Compartir</button></div></nav>
+<div><button id="bg">💾 Guardar</button><button id="bb">Guardar las 2</button><button id="bs" hidden>Compartir</button></div>
+<div><label class="cod">Código <input id="cod" inputmode="numeric" autocomplete="off"></label><button id="sig">Siguiente ➜</button></div></nav>
 <script>
 (()=>{const $=i=>document.getElementById(i),b=document.body;
 const lado=l=>{b.dataset.lado=l;$('tf').setAttribute('aria-pressed',l==='f');$('td').setAttribute('aria-pressed',l==='d');scrollTo(0,0)};
-const escribe=x=>x.matches?.('textarea,input:not([type=range]):not([type=checkbox]):not([type=file]):not([type=color])')&&!x.readOnly;
+const escribe=x=>!x.closest?.('.barra')&&x.matches?.('textarea,input:not([type=range]):not([type=checkbox]):not([type=file]):not([type=color])')&&!x.readOnly;
 addEventListener('focusin',v=>b.classList.toggle('escribe',escribe(v.target)));addEventListener('focusout',()=>b.classList.remove('escribe'));
+let cod='0001';try{cod=localStorage.getItem('codigo')||cod}catch(x){}
+const ponCod=v=>{cod=v;$('cod').value=v;try{localStorage.setItem('codigo',v)}catch(x){}};ponCod(cod);
+window.nombre=l=>l+'-'+(cod.replace(/[^\w-]+/g,'-')||'sin-codigo')+'.png';
+$('cod').oninput=()=>{cod=$('cod').value.trim();try{localStorage.setItem('codigo',cod)}catch(x){}};
+let seguro,t;$('sig').onclick=()=>{if(!seguro){seguro=1;$('sig').textContent='¿Borrar? Tocá otra vez';t=setTimeout(()=>{seguro=0;$('sig').textContent='Siguiente ➜'},3000);return}
+clearTimeout(t);seguro=0;$('sig').textContent='Siguiente ➜';
+// borra solo lo que tiene el candado abierto
+const q=[...document.querySelectorAll('#form details[name] :is(input,textarea):not([readonly])')];
+[...document.querySelectorAll('#form2 > details')].slice(0,4).forEach(s=>{if(!/Marca|Logo|Textos/.test(s.querySelector('summary').textContent))q.push(...s.querySelectorAll('.campo :is(input,textarea):not([readonly])'))});
+document.querySelectorAll('#form2 input[type=url]:not([readonly])').forEach(i=>q.includes(i)||q.push(i));
+q.forEach(i=>{i.value='';i.dispatchEvent(new Event('input'))});
+ponCod(/\d/.test(cod)?cod.replace(/\d+(?=\D*$)/,n=>String(+n+1).padStart(n.length,'0')):cod+'-0001');lado('f')};
 lado('f');$('tf').onclick=()=>lado('f');$('td').onclick=()=>lado('d');
 $('bg').onclick=()=>$(b.dataset.lado==='f'?'save':'save2').click();
 $('bb').onclick=()=>{$('save').click();setTimeout(()=>$('save2').click(),900)};
@@ -2673,8 +2688,8 @@ $('bs').hidden=!navigator.share;$('bs').onclick=()=>$(b.dataset.lado==='f'?'shar
 const caja=document.createElement('main');b.insertBefore(caja,document.querySelector('.barra'));caja.id='extras';
 caja.innerHTML='<details><summary>Aplicación y copia de seguridad</summary><button id="inst" hidden>📲 Instalar como aplicación</button><button id="exp" class="sec">Descargar copia de mis datos</button><label>Recuperar una copia<input type="file" id="imp" accept=".json"></label><p class="tip">Para instalarla también podés usar el menú del navegador: “Agregar a pantalla de inicio”.</p></details>';
 let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=false});$('inst').onclick=()=>{ev.prompt();$('inst').hidden=true};
-$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({planilla3:localStorage.getItem('planilla3'),dorso1:localStorage.getItem('dorso1')})],{type:'application/json'}));a.download='copia-tarjetas.json';a.click()};
-$('imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());for(const k of['planilla3','dorso1'])if(o[k])localStorage.setItem(k,o[k]);location.reload()}catch(x){alert('Ese archivo no es una copia válida.')}};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({planilla3:localStorage.getItem('planilla3'),dorso1:localStorage.getItem('dorso1'),codigo:localStorage.getItem('codigo')})],{type:'application/json'}));a.download='copia-tarjetas.json';a.click()};
+$('imp').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());for(const k of['planilla3','dorso1','codigo'])if(o[k])localStorage.setItem(k,o[k]);location.reload()}catch(x){alert('Ese archivo no es una copia válida.')}};
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
 })();
 </script></body></html>
