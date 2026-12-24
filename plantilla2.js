@@ -1,70 +1,70 @@
 // VERSIÓN 2.0: textos y ejemplos en gris. Formato: ['texto que ya viene escrito', 'ejemplo en gris']
 const V2_TEXTOS = {
   // ----- Títulos -----
-  t1: ['TÍTULO 1', 'título 1'],   // arriba de todo
-  t2: ['TÍTULO 2', 'título 2'],   // segunda franja, izquierda
-  t3: ['TÍTULO 3', 'título 3'],   // segunda franja, medio
-  t4: ['TÍTULO 4', 'título 4'],   // segunda franja, derecha
-  t5: ['TÍTULO 5', 'título 5'],   // tercera franja
-  t6: ['TÍTULO 6', 'título 6'],   // cuarta franja
-  t7: ['TÍTULO 7', 'título 7'],   // quinta franja
+  t1: ['REVISIÓN TÉCNICA OBLIGATORIA', 'título 1'],   // arriba de todo
+  t2: ['CERTIFICADO N° 001234', 'título 2'],   // segunda franja, izquierda
+  t3: ['TALLER NORTE S.A.', 'título 3'],   // segunda franja, medio
+  t4: ['SAN JUAN', 'título 4'],   // segunda franja, derecha
+  t5: ['DATOS DEL VEHÍCULO', 'título 5'],   // tercera franja
+  t6: ['DATOS DEL MOTOR', 'título 6'],   // cuarta franja
+  t7: ['DATOS DEL CHASIS', 'título 7'],   // quinta franja
   // ----- Sección A, renglón 1 -----
-  x1: ['TEXTO 1', 'texto 1'],
-  x2: ['INFORMACIÓN', 'texto 2'],
-  x3: ['INFORMACIÓN', 'texto 3'],
-  x4: ['INFORMACIÓN', 'texto 4'],
+  x1: ['NOMBRE:', 'texto 1'],
+  x2: ['JUAN PÉREZ', 'texto 2'],
+  x3: ['35.123.456', 'texto 3'],
+  x4: ['TITULAR', 'texto 4'],
   // ----- Sección A, renglón 2 -----
-  x5: ['TEXTO 5', 'texto 5'],
-  x6: ['INFORMACIÓN', 'texto 6'],
-  x7: ['INFORMACIÓN', 'texto 7'],
+  x5: ['LOCALIDAD:', 'texto 5'],
+  x6: ['CHIMBAS', 'texto 6'],
+  x7: ['SAN JUAN', 'texto 7'],
   // ----- Título 5, izquierda arriba -----
-  x8: ['TEXTO 8', 'texto 8'],
-  x9: ['INFORMACIÓN', 'texto 9'],
+  x8: ['DOMINIO:', 'texto 8'],
+  x9: ['AB 123 CD', 'texto 9'],
   // ----- Título 5, derecha arriba -----
-  x10: ['TEXTO 10', 'texto 10'],
-  x11: ['INFORMACIÓN', 'texto 11'],
+  x10: ['MARCA:', 'texto 10'],
+  x11: ['VOLKSWAGEN', 'texto 11'],
   // ----- Título 5, izquierda abajo -----
-  x12: ['TEXTO 12', 'texto 12'],
-  x13: ['INFORMACIÓN', 'texto 13'],
+  x12: ['AÑO:', 'texto 12'],
+  x13: ['2022', 'texto 13'],
   // ----- Título 5, derecha abajo -----
-  x14: ['TEXTO 14', 'texto 14'],
-  x15: ['INFORMACIÓN', 'texto 15'],
+  x14: ['MODELO:', 'texto 14'],
+  x15: ['GOL TREND', 'texto 15'],
   // ----- Título 6, izquierda y medio -----
-  x16: ['TEXTO 16', 'texto 16'],
-  x17: ['INFORMACIÓN', 'texto 17'],
-  x18: ['TEXTO 18', 'texto 18'],
-  x19: ['INFORMACIÓN', 'texto 19'],
+  x16: ['MARCA:', 'texto 16'],
+  x17: ['VOLKSWAGEN', 'texto 17'],
+  x18: ['N° MOTOR:', 'texto 18'],
+  x19: ['CFZ 123456', 'texto 19'],
   // ----- Título 6, derecha -----
-  x20: ['TEXTO 20', 'texto 20'],
-  x21: ['INFORMACIÓN', 'texto 21'],
+  x20: ['COMBUSTIBLE:', 'texto 20'],
+  x21: ['NAFTA', 'texto 21'],
   // ----- Título 7, izquierda y medio -----
-  x22: ['TEXTO 22', 'texto 22'],
-  x23: ['INFORMACIÓN', 'texto 23'],
-  x24: ['TEXTO 24', 'texto 24'],
-  x25: ['INFORMACIÓN', 'texto 25'],
+  x22: ['MARCA:', 'texto 22'],
+  x23: ['VOLKSWAGEN', 'texto 23'],
+  x24: ['N° CHASIS:', 'texto 24'],
+  x25: ['9BWAB45U1NP012345', 'texto 25'],
   // ----- Título 7, derecha -----
-  x26: ['TEXTO 26', 'texto 26'],
-  x27: ['INFORMACIÓN', 'texto 27'],
+  x26: ['TIPO VEHÍCULO:', 'texto 26'],
+  x27: ['SEDÁN 5 PTAS', 'texto 27'],
   // ----- Abajo, renglón 1 -----
-  x28: ['TEXTO 28', 'texto 28'],
-  x29: ['INFORMACIÓN', 'texto 29'],
-  x30: ['TEXTO 30', 'texto 30'],
-  x31: ['TEXTO 31', 'texto 31'],
+  x28: ['TRT:', 'texto 28'],
+  x29: ['0001-00456789', 'texto 29'],
+  x30: ['REGISTRO:', 'texto 30'],
+  x31: ['RT-9876', 'texto 31'],
   // ----- Abajo, renglón 2 -----
-  x32: ['TEXTO 32', 'texto 32'],
-  x33: ['TEXTO 33', 'texto 33'],
+  x32: ['RESULTADO:', 'texto 32'],
+  x33: ['APTO', 'texto 33'],
   // ----- Caja izquierda, renglón -----
-  x34: ['TEXTO 34', 'texto 34'],
-  x35: ['INFORMACIÓN', 'texto 35'],
+  x34: ['EMISIÓN:', 'texto 34'],
+  x35: ['24/12/2026', 'texto 35'],
   // ----- Caja derecha, renglón -----
-  x36: ['TEXTO 36', 'texto 36'],
-  x37: ['INFORMACIÓN', 'texto 37'],
+  x36: ['VENCE:', 'texto 36'],
+  x37: ['24/12/2027', 'texto 37'],
   // ----- Caja grande izquierda -----
-  x38: ['TEXTO 38', 'texto 38'],
-  x39: ['TEXTO 39', 'texto 39'],
-  x40: ['TEXTO 40', 'texto 40'],
+  x38: ['OBSERVACIONES:', 'texto 38'],
+  x39: ['SIN OBSERVACIONES', 'texto 39'],
+  x40: ['CONTROL COMPLETO OK', 'texto 40'],
   // ----- Pie, abajo a la derecha -----
-  x41: ['INFORMACIÓN', 'texto 41'],
+  x41: ['DOCUMENTO INFORMATIVO', 'texto 41'],
 };
 
 // ===== de acá para abajo es el dibujo, no hace falta tocarlo =====
