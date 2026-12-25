@@ -2716,17 +2716,17 @@ localStorage.setItem('planilla3',JSON.stringify(d));localStorage.setItem('dorso1
 })();
 </script><script>
 // ----- borde blanco, tamaño de impresión y las dos caras juntas -----
-(()=>{let I={borde:1,tam:100,corte:true};try{I={...I,...JSON.parse(localStorage.getItem('impresion'))}}catch(x){}
+(()=>{let I={borde:1,tam:100,corte:true,marco:true};try{I={...I,...JSON.parse(localStorage.getItem('impresion'))}}catch(x){}
 window.impresion=()=>I;const PX=600/25.4,$=i=>document.getElementById(i);
-function conBorde(img){const k=I.tam/100,b=Math.round(I.borde*PX),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w+2*b;c.height=h+2*b;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(img,b,b,w,h);if(I.corte){x.strokeStyle='#bbb';x.lineWidth=2;x.strokeRect(1,1,c.width-2,c.height-2)}return c}
+function conBorde(img){const k=I.tam/100,b=Math.round(I.borde*PX),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w+2*b;c.height=h+2*b;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(img,b,b,w,h);if(I.marco&&b){const g=Math.max(3,Math.round(.15*PX));x.strokeStyle='#4a4a4a';x.lineWidth=g;x.strokeRect(b-g/2,b-g/2,w+g,h+g)}if(I.corte){x.strokeStyle='#bbb';x.lineWidth=2;x.strokeRect(1,1,c.width-2,c.height-2)}return c}
 const aPng=c=>new Promise(r=>c.toBlob(r,'image/png'));
 const conDpiSolo=window.conDpi;
 window.conDpi=async blob=>conDpiSolo(await aPng(conBorde(await createImageBitmap(blob))));
 const caja=document.createElement('details');document.getElementById('extras').prepend(caja);
-caja.innerHTML='<summary>🖨️ Impresión: borde y tamaño</summary><label>Borde blanco: <b id="vb"></b> mm<input type="range" id="ib" min="0" max="5" step="0.5"></label><label>Tamaño: <b id="vt"></b><input type="range" id="it" min="50" max="150"></label><label><input type="checkbox" id="ic"> Línea gris de corte</label><button id="jt">Guardar frente y dorso juntos</button><p class="tip" id="jm" role="status"></p>';
-const pinta=()=>{$('ib').value=I.borde;$('it').value=I.tam;$('ic').checked=I.corte;$('vb').textContent=I.borde;$('vt').textContent=I.tam+'% ('+(d.mw*I.tam/100+2*I.borde).toFixed(1)+' × '+(d.mh*I.tam/100+2*I.borde).toFixed(1)+' mm cada cara)'};
-const cambia=()=>{I={borde:+$('ib').value,tam:+$('it').value,corte:$('ic').checked};try{localStorage.setItem('impresion',JSON.stringify(I))}catch(x){}pinta()};
-pinta();['ib','it','ic'].forEach(i=>$(i).oninput=cambia);caja.ontoggle=pinta;
+caja.innerHTML='<summary>🖨️ Impresión: borde y tamaño</summary><label>Borde blanco: <b id="vb"></b> mm<input type="range" id="ib" min="0" max="5" step="0.5"></label><label>Tamaño: <b id="vt"></b><input type="range" id="it" min="50" max="150"></label><label><input type="checkbox" id="ic"> Línea gris de corte y doblez</label><label><input type="checkbox" id="im"> Línea entre la tarjeta y el reborde</label><button id="jt">Guardar frente y dorso juntos</button><p class="tip" id="jm" role="status"></p>';
+const pinta=()=>{$('ib').value=I.borde;$('it').value=I.tam;$('ic').checked=I.corte;$('im').checked=I.marco;$('vb').textContent=I.borde;$('vt').textContent=I.tam+'% ('+(d.mw*I.tam/100+2*I.borde).toFixed(1)+' × '+(d.mh*I.tam/100+2*I.borde).toFixed(1)+' mm cada cara)'};
+const cambia=()=>{I={borde:+$('ib').value,tam:+$('it').value,corte:$('ic').checked,marco:$('im').checked};try{localStorage.setItem('impresion',JSON.stringify(I))}catch(x){}pinta()};
+pinta();['ib','it','ic','im'].forEach(i=>$(i).oninput=cambia);caja.ontoggle=pinta;
 $('jt').onclick=async()=>{try{sel=null;pintar();window.draw2();const a=conBorde($('c')),b=conBorde($('c2')),c=document.createElement('canvas');c.width=a.width+b.width;c.height=Math.max(a.height,b.height);const x=c.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,a.width,0);
 const l=document.createElement('a');l.href=URL.createObjectURL(await conDpiSolo(await aPng(c)));l.download=window.nombre('juntas');l.click();$('jm').textContent='Guardado: '+l.download}catch(x){$('jm').textContent='No se pudo guardar.'}};
 // ----- tus posiciones, una sola vez -----
