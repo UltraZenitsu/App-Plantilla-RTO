@@ -116,7 +116,7 @@ button{transition:transform .08s}button:active{transform:scale(.96)}
 .barra #asa{display:block;width:100%;max-width:640px;margin:0 auto 4px;padding:3px;background:transparent;color:var(--tx);border:0;font-size:13px}
 body.baja .barra>div{display:none}body.baja .barra>div:nth-of-type(1){display:flex}body.baja .barra #listo{display:none}
 .barra #listo{display:block;width:100%;max-width:640px;margin:8px auto 0}
-body.escribe .barra{display:none}body.baja{padding-bottom:120px}
+body.escribe .barra{display:none}body.baja,body:not(.baja){padding-bottom:calc(230px + env(safe-area-inset-bottom,0px))}
 #hoja{position:fixed;left:8px;right:8px;bottom:8px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 0 0 100vmax #0007;max-width:640px;margin:auto}#hoja button{display:block;width:100%;margin:6px 0}
 #toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);z-index:50;background:#16222b;color:#fff;padding:9px 16px;border-radius:30px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}#toast.ve{transform:translate(-50%,0);opacity:1}
 .fila{display:flex;flex-wrap:wrap;gap:6px}.fila button{flex:1;margin:4px 0;padding:8px 4px}.fila label{margin:2px 8px 2px 0}
@@ -2748,7 +2748,7 @@ caja.innerHTML='<summary>🖨️ Impresión: borde y tamaño</summary><label>Bor
 const pinta=()=>{$('ib').value=I.borde;$('it').value=I.tam;$('ic').checked=I.corte;$('im').checked=I.marco;$('vb').textContent=I.borde;$('vt').textContent=I.tam+'% ('+(d.mw*I.tam/100+2*I.borde).toFixed(1)+' × '+(d.mh*I.tam/100+2*I.borde).toFixed(1)+' mm cada cara)'};
 const cambia=()=>{I={borde:+$('ib').value,tam:+$('it').value,corte:$('ic').checked,marco:$('im').checked};try{localStorage.setItem('impresion',JSON.stringify(I))}catch(x){}pinta()};
 pinta();['ib','it','ic','im'].forEach(i=>$(i).oninput=cambia);caja.ontoggle=pinta;
-$('jt').onclick=async()=>{try{sel=null;pintar();window.draw2();const a=conBorde($('c'),'f'),b=conBorde($('c2'),'d'),c=document.createElement('canvas');c.width=a.width+b.width;c.height=Math.max(a.height,b.height);const x=c.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,a.width,0);
+$('jt').onclick=async()=>{try{sel=null;pintar();window.draw2();const a=conBorde($('c'),'f'),b=conBorde($('c2'),'d'),c=document.createElement('canvas');c.width=a.width+b.width;c.height=Math.max(a.height,b.height);const x=c.getContext('2d');const [p,q]=window.extra?.().inv?[b,a]:[a,b];x.drawImage(p,0,0);x.drawImage(q,p.width,0);
 const l=document.createElement('a');l.href=URL.createObjectURL(await conDpiSolo(await aPng(c)));l.download=window.nombre('juntas');l.click();$('jm').textContent='Guardado: '+l.download}catch(x){$('jm').textContent='No se pudo guardar.'}};
 // ----- tus posiciones, una sola vez -----
 try{if(localStorage.getItem('mispos')!==MIS_POSICIONES_VERSION){localStorage.setItem('mispos',MIS_POSICIONES_VERSION);const o=MIS_POSICIONES;Object.assign(d,o.frente);Object.assign(d.sk,o.tinta);Object.assign(window.e2,o.dorso);

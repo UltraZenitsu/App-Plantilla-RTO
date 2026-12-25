@@ -1,5 +1,5 @@
 (()=>{const $=i=>document.getElementById(i),B=document.body,H=document.documentElement;
-let E={peso:{},dos:{},cel:0,igual:false,vivo:true,sem:1,osc:null,fi:true,fd:true,di:true,dd:true};
+let E={peso:{},dos:{},cel:0,igual:false,vivo:true,sem:1,osc:null,fi:true,fd:true,di:true,dd:true,inv:false};
 try{E={...E,...JSON.parse(localStorage.getItem('extra'))}}catch(x){}
 const graba=()=>{try{localStorage.setItem('extra',JSON.stringify(E))}catch(x){}};
 let tt;const aviso=t=>{let n=$('toast');if(!n){n=document.createElement('div');n.id='toast';n.setAttribute('role','status');B.append(n)}n.textContent=t;n.className='ve';clearTimeout(tt);tt=setTimeout(()=>n.className='',1600)};
@@ -28,6 +28,7 @@ caja.innerHTML=`<summary>🎨 Estilo y extras</summary>
 <label>Celeste: menos ◀ ▶ más intenso<input type="range" id="cel" min="-50" max="50"></label>
 <label><input type="checkbox" id="igual"> Título del dorso igual al del frente</label>
 <label><input type="checkbox" id="vivo"> Sello distinto en cada tarjeta</label><button id="otro" class="sec">🎲 Probar otra estampada</button>
+<label>Orden en la imagen “las 2 en una”<select id="inv"><option value="0">Frente a la izquierda, dorso a la derecha</option><option value="1">Dorso a la izquierda, frente a la derecha</option></select></label>
 <p class="tip">Reborde en la imagen “las 2 en una”. Destildá un lado para quitarlo:</p>
 <div class="fila"><label><input type="checkbox" id="fi"> Frente izq.</label><label><input type="checkbox" id="fd"> Frente der.</label><label><input type="checkbox" id="di"> Dorso izq.</label><label><input type="checkbox" id="dd"> Dorso der.</label></div>`;
 const lista=()=>{const v2=d.v===2,o=v2?[...[1,2,5,6,7].map(n=>['v2t'+n,n===2?'Títulos 2-3-4':'Título '+n]),...Array.from({length:41},(_,i)=>['v2x'+(i+1),'Texto '+(i+1)])]:[...d.t.map((t,i)=>['t'+i,'Título '+(i+1)]),...d.c.map((c,i)=>['c'+i,'Casillero '+(i+1)]),['m','Casillero del medio'],['l0','Caja izquierda'],['l1','Caja derecha'],['f','Pie']];
@@ -37,6 +38,7 @@ const llena=()=>{const s=$('sq'),v=s.value;s.length=0;lista().forEach(a=>s.add(n
 $('sq').onchange=marca;caja.ontoggle=llena;llena();
 $('pesos').onclick=v=>{const w=v.target.dataset.w;if(w===undefined)return;E.peso[$('sq').value]=w;marca();todo();aviso('Letra: '+v.target.textContent)};
 $('dos').onchange=()=>{E.dos[$('sq').value]=$('dos').checked;todo()};
+$('inv').value=E.inv?'1':'0';$('inv').onchange=()=>{E.inv=$('inv').value==='1';graba()};
 $('cel').value=E.cel;$('cel').oninput=()=>{E.cel=+$('cel').value;todo()};
 for(const k of['igual','vivo','fi','fd','di','dd']){$(k).checked=E[k];$(k).onchange=()=>{E[k]=$(k).checked;todo()}}
 $('otro').onclick=()=>{E.sem++;todo();aviso(E.vivo?'Nueva estampada':'Activá “Sello distinto”')};
@@ -48,8 +50,8 @@ osc.onclick=()=>{E.osc=!H.classList.contains('oscuro');graba();tema()};
 // ---------- barra plegable ----------
 const barra=document.querySelector('.barra'),asa=document.createElement('button');asa.id='asa';barra.prepend(asa);let fija=null;
 const abre=o=>{B.classList.toggle('baja',!o);asa.textContent=o?'▾ achicar':'▴ guardar y más'};abre(false);
-asa.onclick=()=>{fija=B.classList.contains('baja');abre(fija)};
-addEventListener('scroll',()=>{const fin=innerHeight+scrollY>=H.scrollHeight-30;if(fin)abre(true);else if(!fija)abre(false)},{passive:true});
+asa.onclick=()=>{fija=B.classList.contains('baja');abre(fija);if(!fija)setTimeout(()=>fija=null,600)};
+let espera=0;addEventListener('scroll',()=>{if(espera)return;espera=requestAnimationFrame(()=>{espera=0;const falta=H.scrollHeight-innerHeight-scrollY;if(fija!==null){if(falta>160&&!fija)fija=null;return}if(falta<12)abre(true);else if(falta>160)abre(false)})},{passive:true});
 // ---------- tarjeta lista ----------
 window.nombre=l=>(l==='juntas'?'tarjeta-completa':l+'-tarjeta')+'-'+(($('cod').value||'sin-codigo').replace(/[^\w-]+/g,'-'))+'.png';
 const listo=document.createElement('button');listo.id='listo';listo.textContent='✅ Tarjeta lista';barra.append(listo);
