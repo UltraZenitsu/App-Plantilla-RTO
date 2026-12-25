@@ -7,6 +7,7 @@
 <!-- Los textos se editan en textos.js -->
 <script src="textos.js"></script>
 <script src="textos-dorso.js"></script>
+<script src="mis-posiciones.js"></script>
 <script src="ejemplos.js"></script>
 <script src="plantilla2.js"></script>
 <script id="datos">
@@ -247,7 +248,7 @@ else{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.down
 msg.textContent='Imagen guardada.'}catch(e){msg.textContent='No se guardó la imagen. Probá de nuevo.'}})})();
 async function conDpi(b){const a=new Uint8Array(await b.arrayBuffer()),c=new Uint8Array(21),v=new DataView(c.buffer);v.setUint32(0,9);c.set([112,72,89,115],4);v.setUint32(8,23622);v.setUint32(12,23622);c[16]=1;let n=~0;for(let i=4;i<17;i++){n^=c[i];for(let j=0;j<8;j++)n=(n>>>1)^(0xedb88320&-(n&1))}v.setUint32(17,~n>>>0);return new Blob([a.slice(0,33),c,a.slice(33)],{type:'image/png'})}
 const snap=()=>{sel=null;pintar()};
-document.getElementById('print').onclick=()=>{snap();let p=document.getElementById('pp');if(!p){p=el('style',document.head);p.id='pp'}p.textContent=`@page{size:${d.mw}mm ${d.mh}mm;margin:0}@media print{.top{padding:0}canvas{width:${d.mw}mm!important;height:${d.mh}mm!important;max-width:none!important;margin:0}h2{display:none}#fr{break-after:page}}`;window.print()};
+document.getElementById('print').onclick=()=>{snap();let p=document.getElementById('pp');if(!p){p=el('style',document.head);p.id='pp'}const I=window.impresion(),pw=d.mw*I.tam/100,ph=d.mh*I.tam/100;p.textContent=`@page{size:${pw+2*I.borde}mm ${ph+2*I.borde}mm;margin:0}@media print{.top{padding:0}canvas{width:${pw}mm!important;height:${ph}mm!important;max-width:none!important;margin:0;padding:${I.borde}mm;background:#fff;border-radius:0;box-sizing:content-box}h2{display:none}#fr{break-after:page}}`;window.print()};
 const sh=document.getElementById('share');
 if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{type:'image/png'})]})){sh.hidden=false;sh.onclick=()=>{snap();cv.toBlob(async b=>{try{await navigator.share({files:[new File([await conDpi(b)],window.nombre('frente'),{type:'image/png'})]})}catch(e){}})}}
 let vaciar;const em=document.getElementById('empty');
@@ -2712,5 +2713,24 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{typ
 $('pr').onclick=()=>{let o;try{o=JSON.parse(localStorage.getItem('posiciones'))}catch(x){}if(!o){$('pm').textContent='Todavía no guardaste posiciones.';return}
 Object.assign(d,o.frente);Object.assign(d.sk,o.tinta);Object.assign(window.e2,o.dorso);
 localStorage.setItem('planilla3',JSON.stringify(d));localStorage.setItem('dorso1',JSON.stringify(window.e2));location.reload()};
+})();
+</script><script>
+// ----- borde blanco, tamaño de impresión y las dos caras juntas -----
+(()=>{let I={borde:1,tam:100,corte:true};try{I={...I,...JSON.parse(localStorage.getItem('impresion'))}}catch(x){}
+window.impresion=()=>I;const PX=600/25.4,$=i=>document.getElementById(i);
+function conBorde(img){const k=I.tam/100,b=Math.round(I.borde*PX),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement('canvas');c.width=w+2*b;c.height=h+2*b;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(img,b,b,w,h);if(I.corte){x.strokeStyle='#bbb';x.lineWidth=2;x.strokeRect(1,1,c.width-2,c.height-2)}return c}
+const aPng=c=>new Promise(r=>c.toBlob(r,'image/png'));
+const conDpiSolo=window.conDpi;
+window.conDpi=async blob=>conDpiSolo(await aPng(conBorde(await createImageBitmap(blob))));
+const caja=document.createElement('details');document.getElementById('extras').prepend(caja);
+caja.innerHTML='<summary>🖨️ Impresión: borde y tamaño</summary><label>Borde blanco: <b id="vb"></b> mm<input type="range" id="ib" min="0" max="5" step="0.5"></label><label>Tamaño: <b id="vt"></b><input type="range" id="it" min="50" max="150"></label><label><input type="checkbox" id="ic"> Línea gris de corte</label><button id="jt">Guardar frente y dorso juntos</button><p class="tip" id="jm" role="status"></p>';
+const pinta=()=>{$('ib').value=I.borde;$('it').value=I.tam;$('ic').checked=I.corte;$('vb').textContent=I.borde;$('vt').textContent=I.tam+'% ('+(d.mw*I.tam/100+2*I.borde).toFixed(1)+' × '+(d.mh*I.tam/100+2*I.borde).toFixed(1)+' mm cada cara)'};
+const cambia=()=>{I={borde:+$('ib').value,tam:+$('it').value,corte:$('ic').checked};try{localStorage.setItem('impresion',JSON.stringify(I))}catch(x){}pinta()};
+pinta();['ib','it','ic'].forEach(i=>$(i).oninput=cambia);caja.ontoggle=pinta;
+$('jt').onclick=async()=>{try{sel=null;pintar();window.draw2();const a=conBorde($('c')),b=conBorde($('c2')),c=document.createElement('canvas');c.width=a.width+b.width;c.height=Math.max(a.height,b.height);const x=c.getContext('2d');x.drawImage(a,0,0);x.drawImage(b,a.width,0);
+const l=document.createElement('a');l.href=URL.createObjectURL(await conDpiSolo(await aPng(c)));l.download=window.nombre('juntas');l.click();$('jm').textContent='Guardado: '+l.download}catch(x){$('jm').textContent='No se pudo guardar.'}};
+// ----- tus posiciones, una sola vez -----
+try{if(localStorage.getItem('mispos')!==MIS_POSICIONES_VERSION){localStorage.setItem('mispos',MIS_POSICIONES_VERSION);const o=MIS_POSICIONES;Object.assign(d,o.frente);Object.assign(d.sk,o.tinta);Object.assign(window.e2,o.dorso);
+localStorage.setItem('planilla3',JSON.stringify(d));localStorage.setItem('dorso1',JSON.stringify(window.e2));localStorage.setItem('posiciones',JSON.stringify(o));location.reload()}}catch(x){}
 })();
 </script></body></html>
